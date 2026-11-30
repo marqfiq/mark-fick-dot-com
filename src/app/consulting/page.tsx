@@ -210,8 +210,8 @@ const fitSignals = [
 ];
 
 const people = [
-  { name: "Mark Fick", role: "Partner", photo: "/profile.jpg", initial: "M" },
-  { name: "Helen", role: "Partner", photo: "/helen.jpg", initial: "H" },
+  { name: "Mark Fick", role: "Software engineer, 10 years", photo: "/profile.jpg", initial: "M" },
+  { name: "Helen He", role: "Technical project manager, 10 years", photo: "/helen.jpg", initial: "H" },
 ];
 
 const faqs = [
