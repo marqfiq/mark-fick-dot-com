@@ -211,7 +211,7 @@ const fitSignals = [
 
 const people = [
   { name: "Mark Fick", role: "Partner", photo: "/profile.jpg", initial: "M" },
-  { name: "Helen", role: "Partner", photo: null, initial: "H" },
+  { name: "Helen", role: "Partner", photo: "/helen.jpg", initial: "H" },
 ];
 
 const faqs = [
