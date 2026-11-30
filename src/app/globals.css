@@ -104,3 +104,19 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Consulting hero: the ready ticket arrives a beat after the rough request.
+   Pure CSS, so the ticket is visible without JavaScript; skipped for reduced motion. */
+@keyframes ticket-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticket-arrive {
+    animation: ticket-arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  }
+}
