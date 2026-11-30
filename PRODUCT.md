@@ -27,9 +27,13 @@ The Engineering Handoff Sprint turns rough feature requests into implementation-
 ## Operating Context
 
 - Consulting engagement: two weeks, in four phases: Understand (days 1–3), Implement (days 3–7), Validate (days 7–9), Enable (day 10).
-- Tools the offer integrates with: coding agents (Claude Code, Codex, Cursor), tickets (Jira, Linear), documentation (Confluence, Notion, Google Docs), code (GitHub, GitLab).
+- Tools the offer integrates with (narrowed by the owner, 2026-11-30): Claude / Claude Code, Jira and Confluence (Atlassian), and GitHub. Other stacks (Linear, Notion, Cursor, GitLab, etc.) are not offered.
 - Output of the workflow: tickets with clear requirements and user outcomes, relevant documentation and code references, acceptance criteria, testing considerations, and open questions.
-- Conversion path: a Calendly booking link.
+- Conversion path: a Calendly booking link to a free 30-minute call.
+- Team: two partners, Mark Fick (software engineer, 10 years) and Helen He (technical project manager, 10 years).
+- Pricing: $5,000 flat, presented as launch pricing.
+- Access model: the team works inside the client's own Atlassian workspace and Claude organization, connected through Atlassian's official connector; nothing is copied to the partners' systems; access is removed at handover.
+- Deliverables: a working process, Claude connected to Jira and Confluence, written docs, and a handoff training call.
 
 ## Capabilities and Constraints
 
