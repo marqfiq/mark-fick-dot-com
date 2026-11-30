@@ -34,6 +34,8 @@ The Engineering Handoff Sprint turns rough feature requests into implementation-
 - Pricing: $5,000 flat, presented as launch pricing.
 - Access model: the team works inside the client's own Atlassian workspace and Claude organization, connected through Atlassian's official connector; nothing is copied to the partners' systems; access is removed at handover.
 - Deliverables: a working process, Claude connected to Jira and Confluence, written docs, and a handoff training call.
+- Client time commitment (owner-approved, 2026-11-30): about 6–8 hours across the client team over the two weeks, no more than about 3 per person (kickoff, short interviews, a PM testing on real requests, training call), plus one named point of contact.
+- After the Sprint (owner-approved, 2026-11-30): two weeks of fixes by email after handover and a 30-minute check-in at 30 days, included; further help quoted separately. The 30-day check-in is the natural moment to ask permission for a first case study or testimonial.
 
 ## Capabilities and Constraints
 

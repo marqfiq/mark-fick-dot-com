@@ -227,6 +227,14 @@ const faqs = [
     q: "What access do you need?",
     a: "Accounts in your own Atlassian workspace and your own Claude organization. Claude connects through Atlassian's official connector, so it only sees what those accounts can see. Nothing is copied to our systems, and our access is removed at handover.",
   },
+  {
+    q: "How much of our team's time does it take?",
+    a: "About 6–8 hours across your team over the two weeks, and no more than about 3 for any one person: a kickoff, a few short interviews, a PM testing it on real requests, and a training call. We do the rest.",
+  },
+  {
+    q: "What happens after the two weeks?",
+    a: "Two weeks of fixes by email if anything we built breaks, and a 30-minute check-in after 30 days to see how it's working. If you want more help after that, we'll quote it separately.",
+  },
 ];
 
 export default function ConsultingPage() {
