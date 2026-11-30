@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 const BOOKING_URL = "https://calendly.com/markfick31415/new-meeting";
 
+// Flip to true once the walkthrough video is ready (and swap the placeholder
+// frame in the "See it work" section for the real video).
+const SHOW_WALKTHROUGH = false;
+
+// Sections after the walkthrough shift up a number and swap background
+// colors when it's hidden, so numbering and light/dark alternation stay intact.
+const shift = SHOW_WALKTHROUGH ? 0 : 1;
+const label = (n: number) => String(n - shift).padStart(2, "0");
+const bg = (alt: boolean) => (alt !== !SHOW_WALKTHROUGH ? "bg-bg-alt" : "bg-bg");
+
 const Arrow = () => (
   <svg
     className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -302,6 +312,7 @@ export default function ConsultingPage() {
       </ScrollReveal>
 
       {/* Demo */}
+      {SHOW_WALKTHROUGH && (
       <ScrollReveal>
         <section id="how-it-works" className="w-full bg-bg-alt scroll-mt-4">
           <div className="max-w-[860px] mx-auto px-[20px] py-[96px]">
@@ -346,12 +357,13 @@ export default function ConsultingPage() {
           </div>
         </section>
       </ScrollReveal>
+      )}
 
       {/* Your tools */}
       <ScrollReveal>
-        <section className="w-full bg-bg">
+        <section className={`w-full ${bg(false)}`}>
           <div className="max-w-[860px] mx-auto px-[20px] py-[96px]">
-            <SectionLabel n="04">Your stack</SectionLabel>
+            <SectionLabel n={label(4)}>Your stack</SectionLabel>
             <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-12 items-start">
               <div>
                 <h2 className="font-serif text-[clamp(1.6rem,4.5vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-text-head mb-6">
@@ -385,10 +397,13 @@ export default function ConsultingPage() {
 
       {/* The Sprint */}
       <ScrollReveal>
-        <section className="w-full bg-bg-alt">
+        <section
+          id={SHOW_WALKTHROUGH ? undefined : "how-it-works"}
+          className={`w-full ${bg(true)} scroll-mt-4`}
+        >
           <div className="max-w-[1080px] mx-auto px-[20px] py-[96px]">
             <div className="max-w-[860px] mx-auto">
-              <SectionLabel n="05">The offer</SectionLabel>
+              <SectionLabel n={label(5)}>The offer</SectionLabel>
               <h2 className="font-serif text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-text-head mb-5">
                 The Engineering Handoff <em className="italic text-accent-rose">Sprint</em>
               </h2>
@@ -400,7 +415,7 @@ export default function ConsultingPage() {
               {sprintSteps.map((s, i) => (
                 <li
                   key={s.name}
-                  className="relative rounded-[14px] border border-border bg-bg p-6 flex flex-col"
+                  className={`relative rounded-[14px] border border-border ${bg(false)} p-6 flex flex-col`}
                 >
                   <div className="flex items-baseline justify-between mb-8">
                     <span className="font-serif text-4xl text-muted-3 leading-none">{i + 1}</span>
@@ -421,9 +436,9 @@ export default function ConsultingPage() {
 
       {/* Who it's for */}
       <ScrollReveal>
-        <section className="w-full bg-bg">
+        <section className={`w-full ${bg(false)}`}>
           <div className="max-w-[860px] mx-auto px-[20px] py-[96px]">
-            <SectionLabel n="06">Who it&apos;s for</SectionLabel>
+            <SectionLabel n={label(6)}>Who it&apos;s for</SectionLabel>
             <h2 className="font-serif text-[clamp(1.6rem,4.5vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-text-head mb-4">
               Built for growing software teams.
             </h2>
@@ -444,7 +459,7 @@ export default function ConsultingPage() {
 
       {/* CTA */}
       <ScrollReveal>
-        <section id="contact" className="w-full bg-bg-alt">
+        <section id="contact" className={`w-full ${bg(true)}`}>
           <div className="max-w-[860px] mx-auto px-[20px] py-[112px] text-center flex flex-col items-center">
             <h2 className="font-serif text-[clamp(2rem,6vw,3.2rem)] leading-[1.05] tracking-[-0.03em] text-text-head mb-6 max-w-[680px]">
               Let&apos;s get your engineers back to <em className="italic text-accent-rose">building</em>.
