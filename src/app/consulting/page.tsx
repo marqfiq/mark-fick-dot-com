@@ -8,9 +8,7 @@ export const metadata: Metadata = {
     "Turn rough feature requests into implementation-ready work in minutes, using the tools and knowledge your team already has.",
 };
 
-// Swap for a Calendly / Cal.com link when it's ready.
-const BOOKING_URL =
-  "mailto:markfick31415@gmail.com?subject=Workflow%20consultation";
+const BOOKING_URL = "https://calendly.com/markfick31415/new-meeting";
 
 const Arrow = () => (
   <svg
