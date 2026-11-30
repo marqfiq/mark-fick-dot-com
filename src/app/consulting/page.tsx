@@ -213,9 +213,9 @@ export default function ConsultingPage() {
       </header>
 
       {/* Hero */}
-      <section className="w-full bg-bg lg:min-h-[calc(100svh-84px)] flex items-center">
-        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[40px] pb-[96px] lg:py-[56px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 items-center">
-          <ScrollReveal fadeOnly>
+      <section className="w-full bg-bg">
+        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[40px] pb-[96px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-start">
+          <ScrollReveal fadeOnly className="lg:min-h-[calc(100svh-220px)] flex flex-col justify-center">
             <div className="font-mono text-xs uppercase tracking-[0.14em] text-accent-rose mb-6">
               The Engineering Handoff Sprint
             </div>
@@ -241,7 +241,7 @@ export default function ConsultingPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal>
+          <ScrollReveal className="lg:self-center">
             <BeforeAfter />
           </ScrollReveal>
         </div>
