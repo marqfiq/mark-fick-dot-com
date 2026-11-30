@@ -13,14 +13,13 @@ const BOOKING_URL = "https://calendly.com/markfick31415/new-meeting";
 // frame in the "See it work" section for the real video).
 const SHOW_WALKTHROUGH = false;
 
-// Sections after the walkthrough swap background colors when it's hidden,
-// so the light/dark alternation stays intact.
-const bg = (alt: boolean) => (alt !== !SHOW_WALKTHROUGH ? "bg-bg-alt" : "bg-bg");
-
 const focusRing =
   "rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-rose";
 
 const h2 = "font-serif text-[clamp(1.6rem,4.5vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-text-head text-balance";
+
+const CTA_LABEL = "Book a call";
+const CALL_NOTE = "Free, 30 minutes";
 
 const Arrow = () => (
   <svg
@@ -34,15 +33,29 @@ const Arrow = () => (
   </svg>
 );
 
-function PrimaryButton({ children }: { children: React.ReactNode }) {
+const NewTabHint = () => <span className="sr-only"> (opens Calendly in a new tab)</span>;
+
+function PrimaryButton() {
   return (
     <a
       href={BOOKING_URL}
-      className="group inline-flex items-center gap-2 rounded-full bg-text-head text-bg px-6 py-3 text-sm font-medium transition-[background-color,transform] duration-200 hover:bg-accent-rose active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-rose"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-center gap-2 rounded-full bg-text-head text-bg px-6 py-3 min-h-[44px] text-sm font-medium transition-[background-color,transform] duration-200 hover:bg-accent-rose active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-rose"
     >
-      {children}
+      {CTA_LABEL}
+      <NewTabHint />
       <Arrow />
     </a>
+  );
+}
+
+function BookingAction({ align = "start" }: { align?: "start" | "center" }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${align === "center" ? "justify-center" : ""}`}>
+      <PrimaryButton />
+      <span className="text-sm text-muted-2">{CALL_NOTE}</span>
+    </div>
   );
 }
 
@@ -53,7 +66,7 @@ function RoughRequest() {
     <div className="rounded-[14px] border border-border bg-surface px-5 py-4 shadow-lg shadow-black/30 -rotate-[1.5deg]">
       <div className="flex items-center gap-2 mb-2">
         <div
-          className="w-6 h-6 rounded-full bg-accent-rose/30 flex items-center justify-center text-[0.6rem] font-medium text-accent-rose"
+          className="w-6 h-6 rounded-full bg-accent-rose/25 flex items-center justify-center text-[0.6rem] font-medium text-text-mid"
           aria-hidden="true"
         >
           PM
@@ -61,7 +74,7 @@ function RoughRequest() {
         <span className="text-xs text-muted-2">#product · 9:42 AM</span>
       </div>
       <p className="text-sm text-text-mid leading-[1.55]">
-        can we let people export a retro as a PDF? a couple customers asked again this week 🙏
+        can admins download their invoices as PDFs? support got asked three times this week 🙏
       </p>
     </div>
   );
@@ -71,46 +84,47 @@ function ReadyTicket() {
   return (
     <div className="ticket-arrive rounded-[14px] border border-border bg-bg-alt shadow-2xl shadow-black/40 overflow-hidden">
       <div className="flex items-center justify-between px-5 py-3 border-b border-border-2">
-        <span className="font-mono text-xs text-muted-2">RETRO-482</span>
+        <span className="font-mono text-xs text-muted-2">PLAT-482</span>
         <span className="text-[0.7rem] font-medium text-accent border border-accent/40 rounded-full px-2.5 py-[2px]">
           Ready for review
         </span>
       </div>
       <div className="px-5 py-4 flex flex-col gap-3 text-xs leading-[1.5]">
         <div className="text-base text-text-head font-medium tracking-[-0.01em]">
-          Export a completed retrospective to PDF
+          Download past invoices as PDF from billing settings
         </div>
 
         <TicketBlock title="User outcome">
-          Facilitators can share a finished retro with stakeholders who don&apos;t use the app.
+          Account admins get their invoices themselves instead of asking support.
         </TicketBlock>
 
         <TicketBlock title="Context">
           <ul className="flex flex-col gap-[2px] text-muted-2">
-            <li className="font-mono text-[0.7rem]">src/features/retro/ExportMenu.tsx</li>
+            <li className="font-mono text-[0.72rem]">src/billing/InvoiceList.tsx</li>
             <li>
-              <span className="font-mono text-[0.7rem]">functions/exports/csvExport.ts</span> (reuse the formatter)
+              <span className="font-mono text-[0.72rem]">services/invoices/renderInvoice.ts</span> (reuse the email
+              template)
             </li>
-            <li>Confluence: Retro data model</li>
+            <li>Confluence: Billing data model</li>
           </ul>
         </TicketBlock>
 
         <TicketBlock title="Acceptance criteria">
           <ul className="flex flex-col gap-1">
             {[
-              "Export option only shown for closed retros",
-              "Anonymous cards stay anonymous in the PDF",
-              "Action items render with owner and due date",
+              "Download action only shown to account admins",
+              "PDF matches the emailed invoice, tax lines included",
+              "Voided invoices are clearly marked as void",
             ].map((c) => (
               <li key={c} className="flex gap-2">
-                <span className="mt-[3px] w-3 h-3 shrink-0 rounded-[3px] border border-muted-3" aria-hidden="true" />
+                <span className="mt-[3px] w-3 h-3 shrink-0 rounded-[3px] border border-muted-2" aria-hidden="true" />
                 <span>{c}</span>
               </li>
             ))}
           </ul>
         </TicketBlock>
 
-        <TicketBlock title="Open question">Should paid-plan branding be removed from exports?</TicketBlock>
+        <TicketBlock title="Open question">Should invoices from closed sub-accounts be included?</TicketBlock>
       </div>
     </div>
   );
@@ -143,19 +157,14 @@ function BeforeAfter() {
         <div className="text-xs text-muted-2 mb-2">After</div>
         <ReadyTicket />
       </div>
+      <figcaption className="mt-3 text-sm text-muted-2 leading-[1.55] max-w-[440px]">
+        Drafted from your existing code and docs, then reviewed by your people before it reaches engineering.
+      </figcaption>
     </figure>
   );
 }
 
 /* ---------- Page ---------- */
-
-const ticketContents = [
-  "Clear requirements and user outcomes",
-  "Relevant documentation and code references",
-  "Meaningful acceptance criteria",
-  "Testing considerations",
-  "Open questions that need answers",
-];
 
 const sprintSteps = [
   {
@@ -166,7 +175,7 @@ const sprintSteps = [
   {
     name: "Implement",
     when: "Days 3–7",
-    body: "We connect your existing tools and build a workflow around your engineering practices.",
+    body: "We connect Claude to your Jira, Confluence and GitHub, and build a workflow around how you work.",
   },
   {
     name: "Validate",
@@ -176,15 +185,21 @@ const sprintSteps = [
   {
     name: "Enable",
     when: "Day 10",
-    body: "We hand over a working solution and teach your team to use and maintain it.",
+    body: "We hand over the working process with its docs, and train your team on a handoff call.",
   },
 ];
 
+const deliverables = [
+  "A working process for turning requests into ready tickets",
+  "Claude connected to your Jira and Confluence",
+  "Written docs your team can maintain",
+  "A handoff training call for your team",
+];
+
 const stack = [
-  ["Coding agents", "Claude Code, Codex, Cursor"],
-  ["Tickets", "Jira, Linear"],
-  ["Documentation", "Confluence, Notion, Google Docs"],
-  ["Code", "GitHub, GitLab"],
+  ["Agent", "Claude, Claude Code"],
+  ["Tickets & docs", "Jira, Confluence"],
+  ["Code", "GitHub"],
 ];
 
 const fitSignals = [
@@ -194,73 +209,92 @@ const fitSignals = [
   "Engineering overhead is growing alongside headcount.",
 ];
 
+const people = [
+  { name: "Mark Fick", role: "Partner", photo: "/profile.jpg", initial: "M" },
+  { name: "Helen", role: "Partner", photo: null, initial: "H" },
+];
+
+const faqs = [
+  {
+    q: "What happens on the call?",
+    a: "It's free and takes 30 minutes. We walk through how work reaches your engineers today, sketch what we'd set up for your team, and if it's a fit, agree on next steps.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Launch pricing is $5,000, flat, for the full two weeks.",
+  },
+  {
+    q: "What access do you need?",
+    a: "Accounts in your own Atlassian workspace and your own Claude organization. Claude connects through Atlassian's official connector, so it only sees what those accounts can see. Nothing is copied to our systems, and our access is removed at handover.",
+  },
+  {
+    q: "What do we have at the end?",
+    a: "A working process: Claude connected to your Jira and Confluence, written docs, and a training call for your team.",
+  },
+];
+
 export default function ConsultingPage() {
   return (
-    <main className="w-full">
+    <main className="w-full [&_p]:text-pretty">
       {/* Header */}
       <header className="w-full">
-        <div className="max-w-[1080px] mx-auto px-[20px] py-6 flex items-center justify-between">
+        <div className="max-w-[1080px] mx-auto px-[20px] py-4 flex items-center justify-between">
           <Link href="/" className={`font-serif text-lg font-bold text-text-head tracking-[-0.02em] ${focusRing}`}>
             Mark Fick
           </Link>
           <a
             href={BOOKING_URL}
-            className={`group inline-flex items-center gap-1.5 text-xs text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`group inline-flex items-center gap-1.5 min-h-[44px] px-4 -mr-4 text-sm text-text-mid transition-colors duration-150 hover:text-text-head ${focusRing}`}
           >
-            book a call
+            {CTA_LABEL}
+            <NewTabHint />
             <Arrow />
           </a>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="w-full bg-bg">
-        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[40px] pb-[96px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-start">
-          <div className="lg:min-h-[calc(100svh-220px)] flex flex-col justify-center">
-            <h1 className="font-serif text-[clamp(2.1rem,6.5vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.035em] text-text-head mb-7">
+      <section className="w-full">
+        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[48px] lg:pt-[72px] pb-[104px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-center">
+          <div>
+            <h1 className="font-serif text-[clamp(2.1rem,6.5vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.035em] text-text-head mb-7 text-balance">
               Your engineers should be <em className="italic text-accent-rose">building</em>, not chasing context.
             </h1>
             <p className="text-lg text-text-mid leading-[1.55] mb-10 max-w-[520px]">
               Turn rough feature requests into implementation-ready work in minutes, using the tools and
               knowledge your team already has.
             </p>
-            <div className="flex flex-wrap items-center gap-6">
-              <PrimaryButton>Book an introductory call</PrimaryButton>
-              <a
-                href="#how-it-works"
-                className={`group inline-flex items-center gap-2 text-sm text-text-mid font-medium hover:text-text-head transition-colors ${focusRing}`}
-              >
-                See how it works
-                <Arrow />
-              </a>
-            </div>
+            <BookingAction />
+            <a
+              href="#how-it-works"
+              className={`group mt-6 inline-flex items-center gap-2 min-h-[44px] text-sm text-text-mid font-medium hover:text-text-head transition-colors ${focusRing}`}
+            >
+              How the two weeks work
+              <Arrow />
+            </a>
           </div>
 
-          <div className="lg:self-center">
+          <div>
             <BeforeAfter />
           </div>
         </div>
       </section>
 
       {/* Problem */}
-      <section className="w-full bg-bg-alt">
-        <div className="max-w-[860px] mx-auto px-[20px] py-[104px]">
+      <section className="w-full border-t border-border-2">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[88px]">
           <h2 className={`${h2} mb-10 max-w-[640px]`}>Good ideas shouldn&apos;t get stuck in bad handoffs.</h2>
           <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] rounded-[16px] border border-border overflow-hidden">
-            <div className="p-7 md:p-8 bg-bg/60">
-              <div className="flex items-baseline justify-between mb-5 text-sm">
-                <span className="font-medium text-text-mid">Then</span>
-                <span className="text-muted-2 tabular-nums">about 5 engineers</span>
-              </div>
+            <div className="p-7 md:p-8 bg-bg-alt">
+              <div className="mb-5 text-sm font-medium text-text-mid">When the team was small</div>
               <p className="font-serif text-xl text-text-mid leading-[1.4]">
                 A quick conversation was enough to get work moving.
               </p>
             </div>
             <div className="p-7 md:p-8 bg-surface border-t md:border-t-0 md:border-l border-border">
-              <div className="flex items-baseline justify-between mb-5 text-sm">
-                <span className="font-medium text-accent-rose">Now</span>
-                <span className="text-muted-2 tabular-nums">30+ engineers</span>
-              </div>
+              <div className="mb-5 text-sm font-medium text-accent-rose">As it grows</div>
               <ul className="flex flex-col gap-3 text-base text-text-body leading-[1.5]">
                 {[
                   "Tickets need far more detail.",
@@ -286,40 +320,10 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* The outcome */}
-      <section className="w-full bg-bg">
-        <div className="max-w-[860px] mx-auto px-[20px] py-[104px]">
-          <h2 className={`${h2} mb-6 max-w-[680px]`}>
-            Imagine starting every engineering task with the right context.
-          </h2>
-          <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
-            Instead of manually assembling requirements, searching documentation and explaining the same systems
-            over and over, your team starts with:
-          </p>
-          <ul className="flex flex-col">
-            {ticketContents.map((item) => (
-              <li
-                key={item}
-                className="flex items-baseline gap-4 py-4 border-b-[0.5px] border-border first:border-t-[0.5px]"
-              >
-                <svg className="w-4 h-4 shrink-0 translate-y-[2px] text-accent-rose" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span className="text-lg text-text-head tracking-[-0.01em]">{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 text-base text-text-body leading-[1.65] max-w-[620px]">
-            Generated from your team&apos;s existing knowledge, <span className="text-text-head">reviewed by your
-            people</span>, and delivered straight into the workflow you already use.
-          </p>
-        </div>
-      </section>
-
       {/* Demo */}
       {SHOW_WALKTHROUGH && (
-        <section id="how-it-works" className="w-full bg-bg-alt scroll-mt-4">
-          <div className="max-w-[860px] mx-auto px-[20px] py-[104px]">
+        <section className="w-full">
+          <div className="max-w-[860px] mx-auto px-[20px] py-[88px]">
             <h2 className={`${h2} mb-6`}>From idea to implementation-ready.</h2>
             <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
               Watch a simple feature request become a detailed engineering ticket, informed by existing code,
@@ -334,25 +338,21 @@ export default function ConsultingPage() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </div>
-                <span className="text-sm text-muted-2">3-minute walkthrough, coming soon</span>
+                <span className="text-sm text-muted-2">3-minute walkthrough</span>
               </div>
             </div>
-
-            <p className="mt-10 text-base text-text-body leading-[1.6] max-w-[620px]">
-              No copy-pasting between tools, and no generic requirements disconnected from your product.
-            </p>
           </div>
         </section>
       )}
 
       {/* Your tools */}
-      <section className={`w-full ${bg(false)}`}>
-        <div className="max-w-[860px] mx-auto px-[20px] py-[104px] grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-12 items-start">
+      <section className="w-full">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[40px] pb-[104px] grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-12 items-start">
           <div>
             <h2 className={`${h2} mb-6`}>Built around your team, not ours.</h2>
             <p className="text-base text-text-body leading-[1.65] mb-4">
-              You don&apos;t need another platform to manage. We connect the coding agents your engineers already
-              use to your tickets, docs and code, then build a workflow around how your team actually works.
+              You don&apos;t need another platform to manage. We connect Claude to the tickets, docs and code you
+              already have, then build a workflow around how your team actually works.
             </p>
             <p className="text-base text-text-head leading-[1.65]">
               Your people stay in control of what gets approved and built.
@@ -372,28 +372,36 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* The Sprint */}
-      <section id={SHOW_WALKTHROUGH ? undefined : "how-it-works"} className={`w-full ${bg(true)} scroll-mt-4`}>
-        <div className="max-w-[1080px] mx-auto px-[20px] py-[104px]">
-          <div>
-            <h2 className="font-serif text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-text-head mb-5">
-              The Engineering Handoff <em className="italic text-accent-rose">Sprint</em>
-            </h2>
-            <p className="text-lg text-text-mid leading-[1.55] mb-16 max-w-[620px]">
-              A focused, two-week engagement to improve how work moves from idea to engineering.
-            </p>
+      {/* The Sprint: the page's one distinct surface */}
+      <section id="how-it-works" className="w-full bg-surface border-y border-border scroll-mt-4">
+        <div className="max-w-[1080px] mx-auto px-[20px] py-[112px]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-x-16 gap-y-8 lg:items-end mb-16">
+            <div>
+              <h2 className="font-serif text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-text-head mb-5 text-balance">
+                The Engineering Handoff <em className="italic text-accent-rose">Sprint</em>
+              </h2>
+              <p className="text-lg text-text-mid leading-[1.55] max-w-[620px]">
+                A focused, two-week engagement to improve how work moves from idea to engineering.
+              </p>
+            </div>
+            <div className="lg:text-right">
+              <div className="font-serif text-[clamp(2rem,5vw,2.6rem)] leading-none tracking-[-0.02em] text-text-head tabular-nums">
+                $5,000
+              </div>
+              <div className="mt-2 text-sm text-muted-2">Flat fee, launch pricing</div>
+            </div>
           </div>
 
           {/* Timeline: a vertical rail on small screens, a horizontal one on large */}
           <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-10 lg:gap-8 pl-8 lg:pl-0">
             <span
-              className="absolute left-[5px] top-2 bottom-2 w-px bg-border lg:left-0 lg:right-0 lg:top-[5px] lg:bottom-auto lg:w-auto lg:h-px"
+              className="absolute left-[5px] top-2 bottom-2 w-px bg-muted-3/60 lg:left-0 lg:right-0 lg:top-[5px] lg:bottom-auto lg:w-auto lg:h-px"
               aria-hidden="true"
             />
             {sprintSteps.map((s) => (
               <li key={s.name} className="relative lg:pt-10">
                 <span
-                  className="absolute -left-8 top-[5px] lg:left-0 lg:top-0 w-[11px] h-[11px] rounded-full border border-accent-rose bg-bg-alt -translate-y-1/2 lg:translate-y-0"
+                  className="absolute -left-8 top-[5px] lg:left-0 lg:top-0 w-[11px] h-[11px] rounded-full border border-accent-rose bg-surface -translate-y-1/2 lg:translate-y-0"
                   aria-hidden="true"
                 />
                 <div className="text-sm text-muted-2 tabular-nums mb-2">{s.when}</div>
@@ -403,16 +411,28 @@ export default function ConsultingPage() {
             ))}
           </ol>
 
-          <p className="mt-16 text-base text-text-body leading-[1.65]">
-            Two weeks from kickoff to a workflow{" "}
-            <span className="text-text-head">your team runs and maintains on its own.</span>
-          </p>
+          <div className="mt-20 pt-12 border-t border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:items-end">
+            <div>
+              <h3 className="text-base text-text-head font-medium mb-4">What your team keeps</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3">
+                {deliverables.map((d) => (
+                  <li key={d} className="flex gap-3 text-base text-text-body leading-[1.5]">
+                    <svg className="w-4 h-4 shrink-0 mt-[0.2em] text-accent-rose" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <BookingAction />
+          </div>
         </div>
       </section>
 
       {/* Who it's for */}
-      <section className={`w-full ${bg(false)}`}>
-        <div className="max-w-[860px] mx-auto px-[20px] py-[104px]">
+      <section className="w-full">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[72px]">
           <h2 className={`${h2} mb-4`}>Built for growing software teams.</h2>
           <p className="text-base text-text-body leading-[1.65] mb-10">
             Typically 15–60 engineers, especially where:
@@ -428,8 +448,58 @@ export default function ConsultingPage() {
         </div>
       </section>
 
+      {/* Who you'll work with + questions */}
+      <section className="w-full">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[72px] pb-[104px]">
+          <h2 className={`${h2} mb-4`}>Who you&apos;ll work with</h2>
+          <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
+            You work directly with the two of us, from the first call to the training session.
+          </p>
+          <ul className="flex flex-wrap gap-x-14 gap-y-8 mb-24">
+            {people.map((p) => (
+              <li key={p.name} className="flex items-center gap-4">
+                {p.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.photo}
+                    alt={p.name}
+                    width={72}
+                    height={72}
+                    className="w-[72px] h-[72px] rounded-full object-cover border border-border"
+                  />
+                ) : (
+                  <div
+                    className="w-[72px] h-[72px] rounded-full border border-border bg-surface flex items-center justify-center font-serif text-2xl text-text-mid"
+                    aria-hidden="true"
+                  >
+                    {p.initial}
+                  </div>
+                )}
+                <div>
+                  <div className="text-lg text-text-head font-medium tracking-[-0.01em]">{p.name}</div>
+                  <div className="text-sm text-muted-2">{p.role}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <h2 className={`${h2} mb-8`}>Questions before you book</h2>
+          <dl className="flex flex-col">
+            {faqs.map((f) => (
+              <div
+                key={f.q}
+                className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-x-10 gap-y-2 py-6 border-b-[0.5px] border-border first:border-t-[0.5px]"
+              >
+                <dt className="text-base text-text-head font-medium">{f.q}</dt>
+                <dd className="text-base text-text-body leading-[1.65]">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section id="contact" className={`w-full ${bg(true)}`}>
+      <section id="contact" className="w-full bg-bg-alt border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] py-[120px] text-center flex flex-col items-center">
           <h2 className="font-serif text-[clamp(2rem,6vw,3.2rem)] leading-[1.05] tracking-[-0.03em] text-text-head mb-6 max-w-[680px] text-balance">
             Let&apos;s get your engineers back to <em className="italic text-accent-rose">building</em>.
@@ -437,33 +507,30 @@ export default function ConsultingPage() {
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[520px]">
             Tell us how work moves through your engineering team today. We&apos;ll show you where it can get better.
           </p>
-          <PrimaryButton>Book a free introductory call</PrimaryButton>
+          <BookingAction align="center" />
         </div>
       </section>
 
       {/* Footer */}
       <footer className="w-full bg-bg-dark border-t border-border-2">
-        <div className="max-w-[860px] mx-auto px-[20px] py-12 flex flex-col items-center gap-5">
-          <div className="flex flex-wrap justify-center items-center gap-4">
-            <Link href="/" className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}>
-              home
-            </Link>
-            <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
-            <a
-              href="https://linkedin.com/in/mark-fick"
-              className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
-            >
-              linkedin
-            </a>
-            <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
-            <a
-              href="mailto:markfick31415@gmail.com"
-              className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
-            >
-              email
-            </a>
-          </div>
-          <span className="font-mono text-sm text-text-body font-medium tracking-[0.02em]">Mark Fick</span>
+        <div className="max-w-[860px] mx-auto px-[20px] py-10 flex flex-wrap justify-center items-center gap-4">
+          <Link href="/" className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}>
+            home
+          </Link>
+          <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
+          <a
+            href="https://linkedin.com/in/mark-fick"
+            className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
+          >
+            linkedin
+          </a>
+          <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
+          <a
+            href="mailto:markfick31415@gmail.com"
+            className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
+          >
+            email
+          </a>
         </div>
       </footer>
     </main>
