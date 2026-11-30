@@ -43,3 +43,7 @@ next-env.d.ts
 # firebase local cache
 .firebase/
 
+
+# impeccable: downloaded engine binary and per-machine settings
+.claude/skills/impeccable/scripts/bin/
+.impeccable/config.local.json
