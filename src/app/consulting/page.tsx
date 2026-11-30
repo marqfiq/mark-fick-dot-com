@@ -60,8 +60,8 @@ function SectionLabel({ n, children }: { n: string; children: React.ReactNode })
 
 function RoughRequest() {
   return (
-    <div className="rounded-[14px] border border-border bg-surface p-5 shadow-lg shadow-black/30 -rotate-[1.5deg]">
-      <div className="flex items-center gap-2 mb-3">
+    <div className="rounded-[14px] border border-border bg-surface px-5 py-4 shadow-lg shadow-black/30 -rotate-[1.5deg]">
+      <div className="flex items-center gap-2 mb-2">
         <div className="w-6 h-6 rounded-full bg-accent-rose/30 flex items-center justify-center font-mono text-[0.6rem] text-accent-rose">
           PM
         </div>
@@ -83,7 +83,7 @@ function ReadyTicket() {
           Ready for review
         </span>
       </div>
-      <div className="p-5 flex flex-col gap-4 text-xs leading-[1.55]">
+      <div className="px-5 py-4 flex flex-col gap-3 text-xs leading-[1.5]">
         <div className="text-base text-text-head font-medium tracking-[-0.01em]">
           Export a completed retrospective to PDF
         </div>
@@ -93,7 +93,7 @@ function ReadyTicket() {
         </TicketBlock>
 
         <TicketBlock title="Context">
-          <ul className="flex flex-col gap-1 font-mono text-[0.7rem] text-muted-2">
+          <ul className="flex flex-col gap-[2px] font-mono text-[0.7rem] text-muted-2">
             <li>→ src/features/retro/ExportMenu.tsx</li>
             <li>→ functions/exports/csvExport.ts (reuse formatter)</li>
             <li>→ Confluence: &ldquo;Retro data model&rdquo;</li>
@@ -134,13 +134,13 @@ function TicketBlock({ title, children }: { title: string; children: React.React
 
 function BeforeAfter() {
   return (
-    <div className="relative flex flex-col gap-4">
+    <div className="relative flex flex-col gap-2">
       <div className="max-w-[320px]">
         <div className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted-3 mb-2">Before</div>
         <RoughRequest />
       </div>
       <div className="flex items-center gap-3 pl-6 text-muted-3">
-        <svg className="w-5 h-10" viewBox="0 0 20 40" fill="none" stroke="currentColor" aria-hidden="true">
+        <svg className="w-5 h-8" viewBox="0 0 20 40" fill="none" stroke="currentColor" aria-hidden="true">
           <path d="M10 2 C 2 14, 18 22, 10 36" strokeWidth={1.2} strokeLinecap="round" />
           <path d="M5 31 L10 37 L15 31" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -214,8 +214,8 @@ export default function ConsultingPage() {
 
       {/* Hero */}
       <section className="w-full bg-bg">
-        <div className="max-w-[1080px] mx-auto px-[20px] pt-[40px] pb-[96px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 items-center">
-          <ScrollReveal fadeOnly>
+        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[40px] pb-[96px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-start">
+          <ScrollReveal fadeOnly className="lg:min-h-[calc(100svh-220px)] flex flex-col justify-center">
             <div className="font-mono text-xs uppercase tracking-[0.14em] text-accent-rose mb-6">
               The Engineering Handoff Sprint
             </div>
@@ -241,7 +241,7 @@ export default function ConsultingPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal>
+          <ScrollReveal className="lg:self-center">
             <BeforeAfter />
           </ScrollReveal>
         </div>
@@ -255,19 +255,42 @@ export default function ConsultingPage() {
             <h2 className="font-serif text-[clamp(1.6rem,4.5vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-text-head mb-10 max-w-[640px]">
               Good ideas shouldn&apos;t get stuck in bad handoffs.
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 text-base text-text-body leading-[1.65]">
-              <p>
-                When your engineering team was small, a quick conversation was often enough to get work moving.
-              </p>
-              <p>
-                As you grow, that gets harder. Tickets need more detail. Knowledge scatters across tools.
-                Engineers spend their time searching for context, clarifying requirements and revisiting decisions.
-              </p>
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] rounded-[16px] border border-border overflow-hidden">
+              <div className="p-7 md:p-8 bg-bg/60">
+                <div className="flex items-baseline justify-between mb-5">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-2">Then</span>
+                  <span className="font-mono text-xs text-muted-3">~5 engineers</span>
+                </div>
+                <p className="font-serif text-xl text-text-mid leading-[1.4]">
+                  A quick conversation was enough to get work moving.
+                </p>
+              </div>
+              <div className="p-7 md:p-8 bg-surface border-t md:border-t-0 md:border-l border-border">
+                <div className="flex items-baseline justify-between mb-5">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent-rose">Now</span>
+                  <span className="font-mono text-xs text-muted-3">30+ engineers</span>
+                </div>
+                <ul className="flex flex-col gap-3 text-base text-text-body leading-[1.5]">
+                  {[
+                    "Tickets need far more detail.",
+                    "Knowledge is scattered across tools.",
+                    "Engineers search for context before they can start.",
+                    "Requirements get clarified, missed and revisited.",
+                  ].map((s) => (
+                    <li key={s} className="flex gap-3">
+                      <span className="mt-[0.55em] w-[6px] h-[6px] rounded-full bg-accent-rose/70 shrink-0" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <p className="font-serif italic text-[clamp(1.3rem,3.5vw,1.8rem)] text-text-mid mt-14 leading-[1.3]">
-              The work before the work becomes a job of its own.
-            </p>
-            <p className="text-base text-text-head mt-4">We help you fix that.</p>
+            <div className="mt-14 border-l-2 border-accent-rose pl-6">
+              <p className="font-serif italic text-[clamp(1.3rem,3.5vw,1.8rem)] text-text-mid leading-[1.3]">
+                The work before the work becomes a job of its own.
+              </p>
+              <p className="text-base text-text-head mt-3">We help you fix that.</p>
+            </div>
           </div>
         </section>
       </ScrollReveal>
@@ -370,8 +393,9 @@ export default function ConsultingPage() {
                   Built around your team, not ours.
                 </h2>
                 <p className="text-base text-text-body leading-[1.65] mb-4">
-                  You don&apos;t need another platform to manage. We connect your existing engineering tools and
-                  build a workflow around how your team actually works.
+                  You don&apos;t need another platform to manage. We connect the coding agents your engineers
+                  already use to your tickets, docs and code, then build a workflow around how your team actually
+                  works.
                 </p>
                 <p className="text-base text-text-head leading-[1.65]">
                   Your people stay in control of what gets approved and built.
@@ -379,10 +403,10 @@ export default function ConsultingPage() {
               </div>
               <ul className="flex flex-col gap-3">
                 {[
+                  ["Your coding agents", "Claude Code, Codex, Cursor"],
                   ["Your ticketing system", "Jira, Linear"],
                   ["Your documentation", "Confluence, Notion, Google Docs"],
                   ["Your codebase", "GitHub, GitLab"],
-                  ["Your engineering standards", "conventions, definitions of done"],
                 ].map(([k, v]) => (
                   <li key={k} className="flex flex-col rounded-[12px] border border-border-2 bg-surface/60 px-5 py-4">
                     <span className="text-base text-text-head">{k}</span>
@@ -467,7 +491,7 @@ export default function ConsultingPage() {
             <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[520px]">
               Tell us how work moves through your engineering team today. We&apos;ll show you where it can get better.
             </p>
-            <PrimaryButton>Book a free 30-minute workflow consultation</PrimaryButton>
+            <PrimaryButton>Book a free introductory call</PrimaryButton>
           </div>
         </section>
       </ScrollReveal>
