@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Engineering Handoff Sprint | Mark Fick",
+  title: "Engineering Handoff Sprint | Mark Fick & Helen He",
   description:
     "Turn rough feature requests into implementation-ready work in minutes, using the tools and knowledge your team already has.",
 };
@@ -19,7 +19,7 @@ const focusRing =
 const h2 = "font-serif text-[clamp(1.6rem,4.5vw,2.4rem)] leading-[1.1] tracking-[-0.02em] text-text-head text-balance";
 
 const CTA_LABEL = "Book a call";
-const CALL_NOTE = "Free, 30 minutes";
+const CALL_NOTE = "Free, 30 minutes, on Calendly";
 
 const Arrow = () => (
   <svg
@@ -158,7 +158,7 @@ function BeforeAfter() {
         <ReadyTicket />
       </div>
       <figcaption className="mt-3 text-sm text-muted-2 leading-[1.55] max-w-[440px]">
-        Drafted from your existing code and docs, then reviewed by your people before it reaches engineering.
+        An example. Tickets are drafted from your existing code and docs, then reviewed by your people before they reach engineering.
       </figcaption>
     </figure>
   );
@@ -227,10 +227,6 @@ const faqs = [
     q: "What access do you need?",
     a: "Accounts in your own Atlassian workspace and your own Claude organization. Claude connects through Atlassian's official connector, so it only sees what those accounts can see. Nothing is copied to our systems, and our access is removed at handover.",
   },
-  {
-    q: "What do we have at the end?",
-    a: "A working process: Claude connected to your Jira and Confluence, written docs, and a training call for your team.",
-  },
 ];
 
 export default function ConsultingPage() {
@@ -239,14 +235,14 @@ export default function ConsultingPage() {
       {/* Header */}
       <header className="w-full">
         <div className="max-w-[1080px] mx-auto px-[20px] py-4 flex items-center justify-between">
-          <Link href="/" className={`font-serif text-lg font-bold text-text-head tracking-[-0.02em] ${focusRing}`}>
-            Mark Fick
-          </Link>
+          <span className="font-serif text-lg font-bold text-text-head tracking-[-0.02em]">
+            Mark Fick &amp; Helen He
+          </span>
           <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group inline-flex items-center gap-1.5 min-h-[44px] px-4 -mr-4 text-sm text-text-mid transition-colors duration-150 hover:text-text-head ${focusRing}`}
+            className="group inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-muted-3 text-sm text-text-head transition-colors duration-150 hover:border-accent-rose hover:text-accent-rose focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-rose"
           >
             {CTA_LABEL}
             <NewTabHint />
@@ -257,8 +253,8 @@ export default function ConsultingPage() {
 
       {/* Hero */}
       <section className="w-full">
-        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[48px] lg:pt-[72px] pb-[104px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-center">
-          <div>
+        <div className="w-full max-w-[1080px] mx-auto px-[20px] pt-[48px] lg:pt-[40px] pb-[104px] grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-16 lg:items-start">
+          <div className="lg:pt-[96px]">
             <h1 className="font-serif text-[clamp(2.1rem,6.5vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.035em] text-text-head mb-7 text-balance">
               Your engineers should be <em className="italic text-accent-rose">building</em>, not chasing context.
             </h1>
@@ -317,6 +313,31 @@ export default function ConsultingPage() {
             The work before the work becomes a job of its own.{" "}
             <span className="not-italic text-text-head">We help you fix that.</span>
           </p>
+          <div className="mt-10">
+            <BookingAction />
+          </div>
+        </div>
+      </section>
+
+      {/* Who it's for */}
+      <section className="w-full">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[40px] pb-[104px]">
+          <h2 className={`${h2} mb-4`}>Built for growing software teams.</h2>
+          <p className="text-base text-text-body leading-[1.65] mb-10">
+            Typically 15–60 engineers, especially where:
+          </p>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+            {fitSignals.map((s) => (
+              <li key={s} className="flex gap-4 text-base text-text-mid leading-[1.55]">
+                <span className="mt-[0.6em] w-[6px] h-[6px] rounded-full bg-accent-rose shrink-0" aria-hidden="true" />
+                {s}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 text-base text-text-body leading-[1.65]">
+            <span className="text-text-head">You&apos;ll need:</span> Jira and Confluence, a Claude organization, and
+            GitHub.
+          </p>
         </div>
       </section>
 
@@ -362,7 +383,7 @@ export default function ConsultingPage() {
             {stack.map(([k, v]) => (
               <div
                 key={k}
-                className="grid grid-cols-[8.5rem_1fr] gap-4 py-4 border-b-[0.5px] border-border first:border-t-[0.5px]"
+                className="grid grid-cols-[8.5rem_1fr] gap-4 py-4 border-b border-muted-3/50 first:border-t"
               >
                 <dt className="text-sm text-muted-2">{k}</dt>
                 <dd className="text-base text-text-head">{v}</dd>
@@ -430,32 +451,14 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* Who it's for */}
+      {/* Who you'll work with */}
       <section className="w-full">
-        <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[72px]">
-          <h2 className={`${h2} mb-4`}>Built for growing software teams.</h2>
-          <p className="text-base text-text-body leading-[1.65] mb-10">
-            Typically 15–60 engineers, especially where:
-          </p>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-            {fitSignals.map((s) => (
-              <li key={s} className="flex gap-4 text-base text-text-mid leading-[1.55]">
-                <span className="mt-[0.6em] w-[6px] h-[6px] rounded-full bg-accent-rose shrink-0" aria-hidden="true" />
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Who you'll work with + questions */}
-      <section className="w-full">
-        <div className="max-w-[860px] mx-auto px-[20px] pt-[72px] pb-[104px]">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[56px]">
           <h2 className={`${h2} mb-4`}>Who you&apos;ll work with</h2>
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
             You work directly with the two of us, from the first call to the training session.
           </p>
-          <ul className="flex flex-wrap gap-x-14 gap-y-8 mb-24">
+          <ul className="flex flex-wrap gap-x-14 gap-y-8">
             {people.map((p) => (
               <li key={p.name} className="flex items-center gap-4">
                 {p.photo ? (
@@ -482,13 +485,18 @@ export default function ConsultingPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
 
+      {/* Questions */}
+      <section className="w-full">
+        <div className="max-w-[860px] mx-auto px-[20px] pt-[56px] pb-[104px]">
           <h2 className={`${h2} mb-8`}>Questions before you book</h2>
           <dl className="flex flex-col">
             {faqs.map((f) => (
               <div
                 key={f.q}
-                className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-x-10 gap-y-2 py-6 border-b-[0.5px] border-border first:border-t-[0.5px]"
+                className="grid grid-cols-1 md:grid-cols-[15rem_1fr] gap-x-10 gap-y-2 py-6 border-b border-muted-3/50 first:border-t"
               >
                 <dt className="text-base text-text-head font-medium">{f.q}</dt>
                 <dd className="text-base text-text-body leading-[1.65]">{f.a}</dd>
@@ -513,21 +521,23 @@ export default function ConsultingPage() {
 
       {/* Footer */}
       <footer className="w-full bg-bg-dark border-t border-border-2">
-        <div className="max-w-[860px] mx-auto px-[20px] py-10 flex flex-wrap justify-center items-center gap-4">
-          <Link href="/" className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}>
+        <div className="max-w-[860px] mx-auto px-[20px] py-10 flex flex-wrap justify-center items-center gap-2">
+          <Link href="/" className={`inline-flex items-center min-h-[44px] px-2 font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}>
             home
           </Link>
           <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
           <a
             href="https://linkedin.com/in/mark-fick"
-            className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center min-h-[44px] px-2 font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
           >
             linkedin
           </a>
           <span className="font-mono text-sm text-muted-3" aria-hidden="true">|</span>
           <a
             href="mailto:markfick31415@gmail.com"
-            className={`font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
+            className={`inline-flex items-center min-h-[44px] px-2 font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head ${focusRing}`}
           >
             email
           </a>
