@@ -204,7 +204,6 @@ const stack = [
 
 const people = [
   { name: "Mark Fick", role: "Software engineer, 10 years", photo: "/profile.jpg", initial: "M" },
-  { name: "Helen He", role: "Technical project manager, 10 years", photo: "/helen.jpg", initial: "H" },
 ];
 
 const faqs = [
@@ -237,7 +236,7 @@ export default function ConsultingPage() {
       <header className="w-full">
         <div className="max-w-[1080px] mx-auto px-[20px] py-4 flex items-center justify-between">
           <span className="font-serif text-lg font-bold text-text-head tracking-[-0.02em]">
-            Mark Fick &amp; Helen He
+            Mark Fick Consulting
           </span>
           <a
             href={BOOKING_URL}
@@ -275,7 +274,7 @@ export default function ConsultingPage() {
       <section className="w-full border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[88px]">
           <p className="font-serif italic text-[clamp(1.4rem,3.8vw,2rem)] text-text-mid leading-[1.25] text-balance">
-            As AI makes coding faster, the work before the work becomes the bottleneck.{" "}
+            As AI makes coding faster, defining the work before the work becomes the bottleneck.{" "}
             <span className="not-italic text-text-head">We help you fix that.</span>
           </p>
           <div className="mt-10">
@@ -342,10 +341,10 @@ export default function ConsultingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-x-16 gap-y-8 lg:items-end mb-16">
             <div>
               <h2 className="font-serif text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-text-head mb-5 text-balance">
-                The Engineering Handoff <em className="italic text-accent-rose">Sprint</em>
+                Your AI-native engineering <em className="italic text-accent-rose">system</em>
               </h2>
               <p className="text-lg text-text-mid leading-[1.55] max-w-[620px]">
-                A focused, two-week engagement to improve how work moves from idea to engineering.
+                In two weeks, we set up Claude across your tickets, docs and code, so every request reaches your engineers and their AI agents ready to build.
               </p>
             </div>
             <div className="lg:text-right">
@@ -399,7 +398,7 @@ export default function ConsultingPage() {
         <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[56px]">
           <h2 className={`${h2} mb-4`}>Who you&apos;ll work with</h2>
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
-            You work directly with the two of us, from the first call to the training session.
+            You work directly with me, from the first call to the training session.
           </p>
           <ul className="flex flex-wrap gap-x-14 gap-y-8">
             {people.map((p) => (
@@ -453,10 +452,10 @@ export default function ConsultingPage() {
       <section id="contact" className="w-full bg-bg-alt border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] py-[120px] text-center flex flex-col items-center">
           <h2 className="font-serif text-[clamp(2rem,6vw,3.2rem)] leading-[1.05] tracking-[-0.03em] text-text-head mb-6 max-w-[680px] text-balance">
-            Let&apos;s get your engineers back to <em className="italic text-accent-rose">building</em>.
+            Let&apos;s build your AI-native <em className="italic text-accent-rose">engineering system</em>.
           </h2>
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[520px]">
-            Tell us how work moves through your engineering team today. We&apos;ll show you where it can get better.
+            Tell us how work moves through your engineering team today. We&apos;ll show you where AI can take on more of it.
           </p>
           <BookingAction align="center" />
         </div>
