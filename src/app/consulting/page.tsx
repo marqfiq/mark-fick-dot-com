@@ -203,7 +203,7 @@ const stack = [
 ];
 
 const people = [
-  { name: "Mark Fick", role: "Software engineer, 10 years", photo: "/profile.jpg", initial: "M" },
+  { name: "Mark Fick", role: "Software engineer and founder", photo: "/profile.jpg", initial: "M" },
 ];
 
 const faqs = [
