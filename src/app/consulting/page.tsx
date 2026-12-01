@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Engineering Handoff Sprint | Mark Fick & Helen He",
+  title: "Mark Fick Consulting",
   description:
-    "Turn rough feature requests into implementation-ready work in minutes, using the tools and knowledge your team already has.",
+    "Turn ambiguous work requests into implementation-ready work in minutes.",
 };
 
 const BOOKING_URL = "https://calendly.com/markfick31415/new-meeting";
@@ -84,7 +84,7 @@ function ReadyTicket() {
   return (
     <div className="ticket-arrive rounded-[14px] border border-border bg-bg-alt shadow-2xl shadow-black/40 overflow-hidden">
       <div className="flex items-center justify-between px-5 py-3 border-b border-border-2">
-        <span className="font-mono text-xs text-muted-2">PLAT-482</span>
+        <span className="font-mono text-xs text-muted-2">REQ-482</span>
         <span className="text-[0.7rem] font-medium text-accent border border-accent/40 rounded-full px-2.5 py-[2px]">
           Ready for review
         </span>
@@ -202,16 +202,8 @@ const stack = [
   ["Code", "GitHub"],
 ];
 
-const fitSignals = [
-  "Engineers regularly need clarification before starting work.",
-  "Product managers spend hours a week preparing tickets.",
-  "Important knowledge lives across Jira, Confluence, Slack and the codebase.",
-  "Engineering overhead is growing alongside headcount.",
-];
-
 const people = [
-  { name: "Mark Fick", role: "Software engineer, 10 years", photo: "/profile.jpg", initial: "M" },
-  { name: "Helen He", role: "Technical project manager, 10 years", photo: "/helen.jpg", initial: "H" },
+  { name: "Mark Fick", role: "Software engineer and founder", photo: "/profile.jpg", initial: "M" },
 ];
 
 const faqs = [
@@ -224,11 +216,11 @@ const faqs = [
     a: "Launch pricing is $5,000, flat, for the full two weeks.",
   },
   {
-    q: "What access do you need?",
+    q: "What access do we need?",
     a: "Accounts in your own Atlassian workspace and your own Claude organization. Claude connects through Atlassian's official connector, so it only sees what those accounts can see. Nothing is copied to our systems, and our access is removed at handover.",
   },
   {
-    q: "How much of our team's time does it take?",
+    q: "How much of your team's time does it take?",
     a: "About 6–8 hours across your team over the two weeks, and no more than about 3 for any one person: a kickoff, a few short interviews, a PM testing it on real requests, and a training call. We do the rest.",
   },
   {
@@ -244,7 +236,7 @@ export default function ConsultingPage() {
       <header className="w-full">
         <div className="max-w-[1080px] mx-auto px-[20px] py-4 flex items-center justify-between">
           <span className="font-serif text-lg font-bold text-text-head tracking-[-0.02em]">
-            Mark Fick &amp; Helen He
+            Mark Fick Consulting
           </span>
           <a
             href={BOOKING_URL}
@@ -267,17 +259,9 @@ export default function ConsultingPage() {
               Your engineers should be <em className="italic text-accent-rose">building</em>, not chasing context.
             </h1>
             <p className="text-lg text-text-mid leading-[1.55] mb-10 max-w-[520px]">
-              Turn rough feature requests into implementation-ready work in minutes, using the tools and
-              knowledge your team already has.
+              Turn ambiguous work requests into implementation-ready work in minutes.
             </p>
             <BookingAction />
-            <a
-              href="#how-it-works"
-              className={`group mt-6 inline-flex items-center gap-2 min-h-[44px] text-sm text-text-mid font-medium hover:text-text-head transition-colors ${focusRing}`}
-            >
-              How the two weeks work
-              <Arrow />
-            </a>
           </div>
 
           <div>
@@ -289,63 +273,13 @@ export default function ConsultingPage() {
       {/* Problem */}
       <section className="w-full border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[88px]">
-          <h2 className={`${h2} mb-10 max-w-[640px]`}>Good ideas shouldn&apos;t get stuck in bad handoffs.</h2>
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] rounded-[16px] border border-border overflow-hidden">
-            <div className="p-7 md:p-8 bg-bg-alt">
-              <div className="mb-5 text-sm font-medium text-text-mid">When the team was small</div>
-              <p className="font-serif text-xl text-text-mid leading-[1.4]">
-                A quick conversation was enough to get work moving.
-              </p>
-            </div>
-            <div className="p-7 md:p-8 bg-surface border-t md:border-t-0 md:border-l border-border">
-              <div className="mb-5 text-sm font-medium text-accent-rose">As it grows</div>
-              <ul className="flex flex-col gap-3 text-base text-text-body leading-[1.5]">
-                {[
-                  "Tickets need far more detail.",
-                  "Knowledge is scattered across tools.",
-                  "Engineers search for context before they can start.",
-                  "Requirements get clarified, missed and revisited.",
-                ].map((s) => (
-                  <li key={s} className="flex gap-3">
-                    <span
-                      className="mt-[0.55em] w-[6px] h-[6px] rounded-full bg-accent-rose/70 shrink-0"
-                      aria-hidden="true"
-                    />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="font-serif italic text-[clamp(1.4rem,3.8vw,2rem)] text-text-mid leading-[1.25] mt-16 text-balance">
-            The work before the work becomes a job of its own.{" "}
+          <p className="font-serif italic text-[clamp(1.4rem,3.8vw,2rem)] text-text-mid leading-[1.25] text-balance">
+            As AI makes coding faster, defining the work before the work becomes the bottleneck.{" "}
             <span className="not-italic text-text-head">We help you fix that.</span>
           </p>
           <div className="mt-10">
             <BookingAction />
           </div>
-        </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="w-full">
-        <div className="max-w-[860px] mx-auto px-[20px] pt-[40px] pb-[104px]">
-          <h2 className={`${h2} mb-4`}>Built for growing software teams.</h2>
-          <p className="text-base text-text-body leading-[1.65] mb-10">
-            Typically 15–60 engineers, especially where:
-          </p>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-            {fitSignals.map((s) => (
-              <li key={s} className="flex gap-4 text-base text-text-mid leading-[1.55]">
-                <span className="mt-[0.6em] w-[6px] h-[6px] rounded-full bg-accent-rose shrink-0" aria-hidden="true" />
-                {s}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-10 text-base text-text-body leading-[1.65]">
-            <span className="text-text-head">You&apos;ll need:</span> Jira and Confluence, a Claude organization, and
-            GitHub.
-          </p>
         </div>
       </section>
 
@@ -378,7 +312,7 @@ export default function ConsultingPage() {
       <section className="w-full">
         <div className="max-w-[860px] mx-auto px-[20px] pt-[40px] pb-[104px] grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-12 items-start">
           <div>
-            <h2 className={`${h2} mb-6`}>Built around your team, not ours.</h2>
+            <h2 className={`${h2} mb-6`}>Set up around your team and your tools.</h2>
             <p className="text-base text-text-body leading-[1.65] mb-4">
               You don&apos;t need another platform to manage. We connect Claude to the tickets, docs and code you
               already have, then build a workflow around how your team actually works.
@@ -407,10 +341,10 @@ export default function ConsultingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-x-16 gap-y-8 lg:items-end mb-16">
             <div>
               <h2 className="font-serif text-[clamp(1.8rem,5vw,2.8rem)] leading-[1.05] tracking-[-0.025em] text-text-head mb-5 text-balance">
-                The Engineering Handoff <em className="italic text-accent-rose">Sprint</em>
+                Your AI-native engineering <em className="italic text-accent-rose">system</em>
               </h2>
               <p className="text-lg text-text-mid leading-[1.55] max-w-[620px]">
-                A focused, two-week engagement to improve how work moves from idea to engineering.
+                In two weeks, we set up Claude across your tickets, docs and code, so every request reaches your engineers and their AI agents ready to build.
               </p>
             </div>
             <div className="lg:text-right">
@@ -442,7 +376,7 @@ export default function ConsultingPage() {
 
           <div className="mt-20 pt-12 border-t border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-10 md:items-end">
             <div>
-              <h3 className="text-base text-text-head font-medium mb-4">What your team keeps</h3>
+              <h3 className="text-base text-text-head font-medium mb-4">Deliverables</h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3">
                 {deliverables.map((d) => (
                   <li key={d} className="flex gap-3 text-base text-text-body leading-[1.5]">
@@ -464,7 +398,7 @@ export default function ConsultingPage() {
         <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[56px]">
           <h2 className={`${h2} mb-4`}>Who you&apos;ll work with</h2>
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[620px]">
-            You work directly with the two of us, from the first call to the training session.
+            You work directly with me, from the first call to the training session.
           </p>
           <ul className="flex flex-wrap gap-x-14 gap-y-8">
             {people.map((p) => (
@@ -496,10 +430,10 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      {/* Questions */}
+      {/* FAQ */}
       <section className="w-full">
         <div className="max-w-[860px] mx-auto px-[20px] pt-[56px] pb-[104px]">
-          <h2 className={`${h2} mb-8`}>Questions before you book</h2>
+          <h2 className={`${h2} mb-8`}>FAQ</h2>
           <dl className="flex flex-col">
             {faqs.map((f) => (
               <div
@@ -518,10 +452,10 @@ export default function ConsultingPage() {
       <section id="contact" className="w-full bg-bg-alt border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] py-[120px] text-center flex flex-col items-center">
           <h2 className="font-serif text-[clamp(2rem,6vw,3.2rem)] leading-[1.05] tracking-[-0.03em] text-text-head mb-6 max-w-[680px] text-balance">
-            Let&apos;s get your engineers back to <em className="italic text-accent-rose">building</em>.
+            Let&apos;s build your AI-native <em className="italic text-accent-rose">engineering system</em>.
           </h2>
           <p className="text-base text-text-body leading-[1.65] mb-10 max-w-[520px]">
-            Tell us how work moves through your engineering team today. We&apos;ll show you where it can get better.
+            Tell us how work moves through your engineering team today. We&apos;ll show you where AI can take on more of it.
           </p>
           <BookingAction align="center" />
         </div>
