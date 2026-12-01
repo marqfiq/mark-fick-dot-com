@@ -274,35 +274,7 @@ export default function ConsultingPage() {
       {/* Problem */}
       <section className="w-full border-t border-border-2">
         <div className="max-w-[860px] mx-auto px-[20px] pt-[104px] pb-[88px]">
-          <h2 className={`${h2} mb-10 max-w-[640px]`}>Good ideas shouldn&apos;t get lost in bad handoffs.</h2>
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] rounded-[16px] border border-border overflow-hidden">
-            <div className="p-7 md:p-8 bg-bg-alt">
-              <div className="mb-5 text-sm font-medium text-text-mid">When the team was small</div>
-              <p className="font-serif text-xl text-text-mid leading-[1.4]">
-                A quick conversation was enough to get work moving.
-              </p>
-            </div>
-            <div className="p-7 md:p-8 bg-surface border-t md:border-t-0 md:border-l border-border">
-              <div className="mb-5 text-sm font-medium text-accent-rose">As it grows</div>
-              <ul className="flex flex-col gap-3 text-base text-text-body leading-[1.5]">
-                {[
-                  "Knowledge is scattered across tools.",
-                  "Engineers search for context before they can start.",
-                  "AI agents get vague instructions and fill the gaps with guesses.",
-                  "Requirements get clarified, missed and revisited.",
-                ].map((s) => (
-                  <li key={s} className="flex gap-3">
-                    <span
-                      className="mt-[0.55em] w-[6px] h-[6px] rounded-full bg-accent-rose/70 shrink-0"
-                      aria-hidden="true"
-                    />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="font-serif italic text-[clamp(1.4rem,3.8vw,2rem)] text-text-mid leading-[1.25] mt-16 text-balance">
+          <p className="font-serif italic text-[clamp(1.4rem,3.8vw,2rem)] text-text-mid leading-[1.25] text-balance">
             As AI makes coding faster, the work before the work becomes the bottleneck.{" "}
             <span className="not-italic text-text-head">We help you fix that.</span>
           </p>
