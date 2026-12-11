@@ -21,34 +21,48 @@ const REVISED = new Date().toLocaleDateString("en-US", { month: "long", year: "n
 
 const route = [
   {
+    place: "RetroFlow",
     years: "2025 – now",
-    role: "Founding Engineer, Full Stack",
-    org: "RetroFlow",
-    body: "Built and shipped a production SaaS platform end to end with React, Firebase, Stripe and LLM APIs, growing organically to 1,600 monthly active users. Owned data modeling, authentication, subscription billing and real-time collaboration.",
+    roles: [
+      {
+        role: "Founding Engineer, Full Stack",
+        body: "Built and shipped a production SaaS platform end to end with React, Firebase, Stripe and LLM APIs, growing organically to 1,600 monthly active users. Owned data modeling, authentication, subscription billing and real-time collaboration.",
+      },
+    ],
   },
   {
+    place: "Bowhead",
     years: "2022 – 2025",
-    role: "Senior Software Engineer, Data Platforms",
-    org: "Bowhead",
-    body: "Owned data integrity across major system migrations, built automated ingestion pipelines and reconciliation reporting, and shipped internal operations tools as the company scaled toward IPO.",
+    roles: [
+      {
+        role: "Senior Software Engineer, Data Platforms",
+        body: "Owned data integrity across major system migrations, built automated ingestion pipelines and reconciliation reporting, and shipped internal operations tools as the company scaled toward IPO.",
+      },
+    ],
   },
   {
+    place: "Lettuce Innovate",
     years: "2020 – 2022",
-    role: "Software Engineering Consultant",
-    org: "Lettuce Innovate",
-    body: "Led technical engagements from discovery to handoff, building custom data and software solutions and automating manual financial and reporting processes.",
+    roles: [
+      {
+        role: "Software Engineering Consultant",
+        body: "Led technical engagements from discovery to handoff, building custom data and software solutions and automating manual financial and reporting processes.",
+      },
+    ],
   },
   {
-    years: "2018 – 2020",
-    role: "Software Engineer, Analytics",
-    org: "Nationwide",
-    body: "Automated finance business processes with data engineering and BI, and developed validation algorithms for general ledger entries to catch risks and anomalies.",
-  },
-  {
-    years: "2016 – 2018",
-    role: "Software Engineer, Finance Data Governance",
-    org: "Nationwide",
-    body: "Ran risk and control analysis on financial data streams, built forecasting models for revenue and expenses, and standardized financial data pipelines.",
+    place: "Nationwide",
+    years: "2016 – 2020",
+    roles: [
+      {
+        role: "Software Engineer, Analytics · 2018 – 2020",
+        body: "Automated finance business processes with data engineering and BI, and developed validation algorithms for general ledger entries to catch risks and anomalies.",
+      },
+      {
+        role: "Software Engineer, Finance Data Governance · 2016 – 2018",
+        body: "Ran risk and control analysis on financial data streams, built forecasting models for revenue and expenses, and standardized financial data pipelines.",
+      },
+    ],
   },
 ];
 
@@ -107,6 +121,7 @@ export default function Home() {
       <main id="main">
         <section id="top" className="topo-hero" aria-labelledby="hero-name">
           <div className="topo-frame">
+            <div className="topo-ticks" aria-hidden="true" />
             <span className="topo-coord topo-coord--tl" aria-hidden="true">47°37′30″</span>
             <span className="topo-coord topo-coord--tr" aria-hidden="true">122°20′</span>
             <span className="topo-coord topo-coord--bl" aria-hidden="true">122°22′30″</span>
@@ -194,9 +209,11 @@ export default function Home() {
           </article>
 
           <div className="topo-gazetteer">
-            <article className="topo-entry">
-              <h3 className="topo-h3">Ambry Journal</h3>
-              <a className="topo-url" href="https://ambryjournal.com" target="_blank" rel="noopener noreferrer">ambryjournal.com</a>
+            <article className="topo-entry topo-entry--split">
+              <div>
+                <h3 className="topo-h3">Ambry Journal</h3>
+                <a className="topo-url" href="https://ambryjournal.com" target="_blank" rel="noopener noreferrer">ambryjournal.com</a>
+              </div>
               <p>
                 A simple journaling app I built for my partner. It started as a personal project and became a
                 product I&rsquo;m proud of.
@@ -214,7 +231,7 @@ export default function Home() {
                 </p>
               </div>
               <a className="topo-figure" href="https://retroflow.io/ai-context-audit" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-                <img src="/agent-context-audit.png" alt="" loading="lazy" width={1600} height={900} />
+                <img src="/agent-context-audit.png" alt="" loading="lazy" width={1024} height={576} />
               </a>
             </article>
 
@@ -229,7 +246,7 @@ export default function Home() {
                 </p>
               </div>
               <a className="topo-figure" href="https://retroflow.io/ai-project-roi" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-                <img src="/ai-project-roi.png" alt="" loading="lazy" width={1600} height={900} />
+                <img src="/ai-project-roi.png" alt="" loading="lazy" width={1024} height={678} />
               </a>
             </article>
           </div>
@@ -243,14 +260,16 @@ export default function Home() {
           </p>
           <ol className="topo-route-log">
             {route.map((r) => (
-              <li key={r.years}>
-                <p className="topo-years">{r.years}</p>
-                <div className="topo-stop">
-                  <h3 className="topo-h3 topo-h3--sm">
-                    {r.role} <span className="topo-org">· {r.org}</span>
-                  </h3>
-                  <p>{r.body}</p>
-                </div>
+              <li key={r.place}>
+                <h3 className="topo-place">
+                  {r.place} <span className="topo-place-years">{r.years}</span>
+                </h3>
+                {r.roles.map((x) => (
+                  <div key={x.role} className="topo-stop">
+                    <p className="topo-stop-role">{x.role}</p>
+                    <p>{x.body}</p>
+                  </div>
+                ))}
               </li>
             ))}
           </ol>
@@ -260,16 +279,18 @@ export default function Home() {
           <Ticks />
           <div>
             <h2 id="toolkit-title" className="topo-h2">Toolkit</h2>
-            <p className="topo-intro">What I reach for, read like a map legend.</p>
+            <p className="topo-intro">What I reach for when I build.</p>
           </div>
-          <dl className="topo-toolkit">
-            {toolkit.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="topo-toolbox">
+            <dl className="topo-toolkit">
+              {toolkit.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="topo-section" aria-labelledby="inset-title">

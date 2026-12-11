@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Mark Fick",
+  "extensions": {
+    "scope": "Homepage (/) only, under the .topo root in src/app/home.css. /consulting still uses the older dark identity in src/app/globals.css.",
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Map Paper", "canonical": "oklch(96.7% 0.009 120)", "tonalRamp": ["#0b0b0a", "#242421", "#3f403c", "#5d5e59", "#7c7e78", "#9d9f99", "#c3c5c0", "#eeefec"] },
+      "ink": { "role": "neutral", "displayName": "Plate Ink", "canonical": "oklch(23.0% 0.010 133)", "tonalRamp": ["#0b0b0a", "#232522", "#3e413c", "#5b5f59", "#7b7f78", "#9ca09a", "#c2c5c0", "#edefec"] },
+      "ink-soft": { "role": "neutral", "displayName": "Faded Ink", "canonical": "oklch(42.5% 0.020 134)", "tonalRamp": ["#0a0c09", "#22251f", "#3c4239", "#596055", "#788074", "#9aa195", "#c1c6be", "#ecf0eb"] },
+      "contour": { "role": "neutral", "displayName": "Contour Brown", "canonical": "oklch(62.4% 0.097 64)", "tonalRamp": ["#150800", "#371d00", "#5e3400", "#835017", "#a5703b", "#c79260", "#e2bc99", "#ffead7"] },
+      "contour-index": { "role": "neutral", "displayName": "Index Contour Brown", "canonical": "oklch(51.7% 0.093 60)", "tonalRamp": ["#150700", "#381c02", "#5e3407", "#834f1f", "#a66f41", "#c79165", "#e3bb9c", "#ffead9"] },
+      "wood": { "role": "tertiary", "displayName": "Woodland Green", "canonical": "oklch(89.6% 0.061 128)", "tonalRamp": ["#090d04", "#1f2713", "#374526", "#54643e", "#73855d", "#94a67f", "#bccaae", "#eaf2e2"] },
+      "wood-deep": { "role": "tertiary", "displayName": "Woodland Deep", "canonical": "oklch(84.2% 0.085 130)", "tonalRamp": ["#070e02", "#1b290b", "#32471a", "#4d6731", "#6c8850", "#8ea973", "#b8cca6", "#e8f3de"] },
+      "water": { "role": "secondary", "displayName": "Lake Tint", "canonical": "oklch(87.8% 0.044 235)", "tonalRamp": ["#050c11", "#17262f", "#2b4351", "#456273", "#648294", "#86a3b5", "#b3c8d5", "#e5f0f8"] },
+      "water-ink": { "role": "secondary", "displayName": "Hydrography Blue", "canonical": "oklch(50.2% 0.110 247)", "tonalRamp": ["#000c1b", "#002643", "#01426f", "#1c6198", "#4082bb", "#66a4dc", "#9ec9f2", "#daf2ff"] },
+      "survey": { "role": "primary", "displayName": "Survey Red", "canonical": "oklch(54.4% 0.181 29)", "tonalRamp": ["#200000", "#4d0000", "#7f0000", "#ac1b14", "#d34538", "#f66e5e", "#ffa697", "#ffdfd6"] },
+      "survey-deep": { "role": "primary", "displayName": "Survey Red Deep", "canonical": "oklch(46.4% 0.157 29)", "tonalRamp": ["#1d0101", "#480704", "#78110c", "#a42d23", "#c95143", "#ec7667", "#ffaa9d", "#ffe1d9"] },
+      "revision": { "role": "tertiary", "displayName": "Revision Magenta", "canonical": "oklch(50.9% 0.171 343)", "tonalRamp": ["#1b0112", "#430431", "#700b54", "#992776", "#be4b98", "#e171b9", "#f8a7d7", "#ffdff9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero title block only; uppercase, wdth 125." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles below the sheet; the closing title scales it to clamp(3rem, 8vw, 6rem)." },
+      "title": { "displayName": "Title", "purpose": "Project names in the gazetteer and summit panel; wdth 112." },
+      "place": { "displayName": "Place", "purpose": "The inset title. Route-log organization names use map waypoint lettering (Archivo 700, wdth 112) instead." },
+      "body": { "displayName": "Body", "purpose": "Reading copy, 52-64ch, lining numerals; 17px under 768px." },
+      "label": { "displayName": "Label", "purpose": "Nav, roles, years, readout, coordinates, colophons, link and button text; tabular figures for numbers." },
+      "label-caps": { "displayName": "Label Caps", "purpose": "Legend titles and toolkit terms, uppercase wdth 125." },
+      "hydrography": { "displayName": "Hydrography", "purpose": "Italic water names on the map only, in water blue." }
+    },
+    "shadows": [
+      { "name": "neat-line-outer", "value": "0 0 0 5px #f3f5ee, 0 0 0 6px #1b1e19", "purpose": "Double neat line around the hero sheet." },
+      { "name": "neat-line-inner", "value": "inset 0 0 0 4px #f3f5ee, inset 0 0 0 5px #1b1e19", "purpose": "Inner neat line on the toolkit legend (5px/6px on the map inset)." },
+      { "name": "laid-sheet", "value": "0 10px 30px -18px rgb(27 30 25 / 0.45)", "purpose": "Hero title block resting on the map." },
+      { "name": "figure", "value": "0 14px 30px -20px rgb(27 30 25 / 0.5)", "purpose": "Project screenshots; hover 0 22px 40px -22px rgb(27 30 25 / 0.55) with a 3px lift." },
+      { "name": "action", "value": "0 6px 16px -8px rgb(158 39 30 / 0.7)", "purpose": "Primary button only; hover 0 10px 22px -10px rgb(158 39 30 / 0.8)." }
+    ],
+    "motion": [
+      { "name": "ease-chart", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Expo-out used for contour draw, route march, nav underline, arrow nudge and figure lift." },
+      { "name": "contour-draw", "value": "2.2s ease-chart, staggered 45ms per contour", "purpose": "Contours draw in once on load; skipped under reduced motion." },
+      { "name": "route-march", "value": "2.6s ease-chart, 0.4s delay", "purpose": "Dashed route marches in on load; skipped under reduced motion." },
+      { "name": "trace", "value": "0.25s ease", "purpose": "Contour stroke change when traced at the cursor's elevation." },
+      { "name": "state", "value": "0.2s ease (background), 0.35s ease-chart (underline, arrow)", "purpose": "Button and link state transitions." }
+    ],
+    "breakpoints": [
+      { "name": "no-legend", "value": "1100px" },
+      { "name": "mobile", "value": "767px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single survey-red action per view (Connect on LinkedIn), with a drawn arrow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Connect on LinkedIn <svg class=\"ds-arrow\" viewBox=\"0 0 20 12\" aria-hidden=\"true\"><path d=\"M1 6h16M12 1.5 17.5 6 12 10.5\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; background: #c3352a; color: #fff; font-family: Archivo, system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 2px; box-shadow: 0 6px 16px -8px rgb(158 39 30 / 0.7); transition: background-color 0.2s ease, box-shadow 0.3s ease; } .ds-btn-primary:hover { background: #9e271e; box-shadow: 0 10px 22px -10px rgb(158 39 30 / 0.8); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #c3352a; outline-offset: 3px; } .ds-arrow { width: 18px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover .ds-arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Water Link",
+      "kind": "button",
+      "refersTo": "link-water",
+      "description": "Secondary action and inline link in hydrography blue.",
+      "html": "<a class=\"ds-link\" href=\"#\">or send an email</a>",
+      "css": ".ds-link { font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #24689f; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .ds-link:hover { text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 2px solid #c3352a; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Sheet Margin Nav",
+      "kind": "nav",
+      "description": "Wide-caps wordmark and nav set in the top margin of the sheet; red underline draws in on hover.",
+      "html": "<header class=\"ds-margin\"><a class=\"ds-wordmark\" href=\"#\">Mark Fick</a><ul class=\"ds-nav\"><li><a href=\"#\">Projects</a></li><li><a href=\"#\">Experience</a></li><li><a href=\"#\">Contact</a></li></ul></header>",
+      "css": ".ds-margin { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: #f3f5ee; color: #1b1e19; font-family: Archivo, system-ui, sans-serif; } .ds-wordmark { font-weight: 800; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; letter-spacing: 0.04em; font-size: 15px; color: inherit; text-decoration: none; } .ds-nav { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; } .ds-nav a { color: inherit; text-decoration: none; padding: 6px 0; background: linear-gradient(#c3352a, #c3352a) left 100% / 0 2px no-repeat; transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { background-size: 100% 2px; } .ds-nav a:focus-visible { outline: 2px solid #c3352a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "map-panel",
+      "description": "Paper panel floated on the map with an ink border, closing in a colophon with a magenta revision date.",
+      "html": "<div class=\"ds-titleblock\"><h1 class=\"ds-name\">Mark Fick</h1><p class=\"ds-role\">Technical founder and builder</p><p class=\"ds-colophon\"><span class=\"ds-revised\">Revised December 2026</span><span>Contour interval 100 feet</span></p></div>",
+      "css": ".ds-titleblock { max-width: 460px; padding: 28px 32px 18px; background: #f3f5ee; color: #1b1e19; border: 1.5px solid #1b1e19; box-shadow: 0 10px 30px -18px rgb(27 30 25 / 0.45); } .ds-name { margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; font-size: 3rem; line-height: 0.92; letter-spacing: -0.01em; } .ds-role { margin: 12px 0 0; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: #4a5146; } .ds-colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 26px 0 0; padding-top: 10px; border-top: 1px solid #1b1e19; font-family: Archivo, system-ui, sans-serif; font-size: 12px; color: #4a5146; } .ds-revised { color: #a3317f; }"
+    },
+    {
+      "name": "Map Legend",
+      "kind": "custom",
+      "description": "Legend box with wide-caps title and drawn map symbols.",
+      "html": "<aside class=\"ds-legend\"><p class=\"ds-legend-title\">Legend</p><ul><li><svg viewBox=\"0 0 36 10\"><path d=\"M1 5h34\" stroke=\"#c3352a\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" fill=\"none\"/></svg>Career route</li><li><svg viewBox=\"0 0 36 10\"><circle cx=\"18\" cy=\"5\" r=\"4\" fill=\"#c3352a\"/></svg>Waypoint</li><li><svg viewBox=\"0 0 36 14\"><path d=\"M18 1l7 12H11Z\" fill=\"#1b1e19\"/></svg>Benchmark</li></ul></aside>",
+      "css": ".ds-legend { width: 250px; padding: 14px 18px 16px; background: #f3f5ee; color: #1b1e19; border: 1px solid #1b1e19; font-family: Archivo, system-ui, sans-serif; font-size: 13px; } .ds-legend-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; letter-spacing: 0.08em; } .ds-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ds-legend li { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; line-height: 1.3; } .ds-legend svg { width: 36px; height: 14px; overflow: visible; }"
+    },
+    {
+      "name": "Section Rule",
+      "kind": "custom",
+      "description": "Ticked neat-line rule that opens every section below the sheet, followed by a Spectral headline.",
+      "html": "<div class=\"ds-rule\"></div><h2 class=\"ds-h2\">The route so far</h2><p class=\"ds-intro\">Ten years across finance data, consulting, and building a product.</p>",
+      "css": ".ds-rule { height: 10px; border-top: 1.5px solid #1b1e19; background: repeating-linear-gradient(90deg, #1b1e19 0 1.5px, transparent 1.5px 96px); background-size: 100% 8px; background-repeat: no-repeat; margin-bottom: 40px; } .ds-h2 { margin: 0; font-family: Spectral, Georgia, serif; font-weight: 500; font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.02em; color: #1b1e19; } .ds-intro { margin: 14px 0 0; font-family: Spectral, Georgia, serif; font-style: italic; color: #4a5146; font-size: 1.15rem; }"
+    },
+    {
+      "name": "Route Log Stop",
+      "kind": "custom",
+      "description": "Experience entry on a dashed survey-red route line with a red waypoint marker.",
+      "html": "<ol class=\"ds-log\"><li><p class=\"ds-years\">2022 – 2025</p><div class=\"ds-stop\"><h3 class=\"ds-place\">Bowhead</h3><p class=\"ds-stop-role\">Senior Software Engineer</p></div></li><li><p class=\"ds-years\">2020 – 2022</p><div class=\"ds-stop\"><h3 class=\"ds-place\">Lettuce Innovate</h3><p class=\"ds-stop-role\">Consultant</p></div></li></ol>",
+      "css": ".ds-log { list-style: none; margin: 0; padding: 0; color: #1b1e19; } .ds-log li { position: relative; display: grid; grid-template-columns: 150px 40px 1fr; padding-bottom: 36px; } .ds-log li::before { content: \"\"; grid-column: 2; grid-row: 1; justify-self: center; width: 0; height: 100%; border-left: 2.5px dashed #c3352a; margin-top: 14px; } .ds-log li:last-child::before { display: none; } .ds-log li::after { content: \"\"; position: absolute; left: 163px; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: #c3352a; box-shadow: 0 0 0 3px #f3f5ee; } .ds-years { grid-column: 1; grid-row: 1; margin: 0; padding-top: 9px; font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-stop { grid-column: 3; grid-row: 1; } .ds-place { margin: 0; font-family: Spectral, Georgia, serif; font-weight: 500; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.01em; } .ds-stop-role { margin: 4px 0 0; font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 600; }"
+    },
+    {
+      "name": "Map Inset",
+      "kind": "card",
+      "refersTo": "inset-panel",
+      "description": "Double neat-line frame on lake tint for related but separate content.",
+      "html": "<div class=\"ds-inset\"><h2 class=\"ds-inset-title\">Separately: the Engineering Handoff Sprint</h2><p>A fixed two-week engagement.</p><a class=\"ds-inset-link\" href=\"#\">See how the Sprint works</a></div>",
+      "css": ".ds-inset { padding: 32px; border: 1.5px solid #1b1e19; box-shadow: inset 0 0 0 5px #f3f5ee, inset 0 0 0 6px #1b1e19; background: color-mix(in oklab, #bcdcf0 45%, #f3f5ee); color: #1b1e19; font-family: Spectral, Georgia, serif; font-size: 18px; line-height: 1.6; } .ds-inset-title { margin: 0; font-weight: 500; font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.01em; } .ds-inset p { margin: 12px 0 20px; } .ds-inset-link { font-family: Archivo, system-ui, sans-serif; font-size: 15px; font-weight: 600; color: #24689f; text-underline-offset: 4px; } .ds-inset-link:hover { text-decoration-thickness: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Quad",
+    "overview": "The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and magenta revision dates. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.\n\nMap conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is revision; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.",
+    "keyCharacteristics": [
+      "Cool map-paper ground with ink neat lines; square corners everywhere except a 2px hairline on the action button and focus ring.",
+      "Map color semantics: survey red for route and primary action, water blue for links, magenta for revisions, brown for contours.",
+      "Two-face pairing: wide Archivo caps for title blocks and labels, Spectral roman for place names and reading, Spectral italic for water.",
+      "Double neat-line frames (a ring of paper between two ink rules) mark the sheet, the toolkit legend and the inset.",
+      "One generated terrain, drawn not photographed; the only photograph is the portrait pinned at the benchmark."
+    ],
+    "rules": [
+      { "name": "The Map Key Rule", "body": "Every color keeps the job a survey quad gives it. Red means route or the one action, blue means water or a link, magenta means revised. A new element takes the color of its map meaning or stays in ink.", "section": "colors" },
+      { "name": "The One Red Action Rule", "body": "Survey red fills exactly one control per view: the LinkedIn button. Secondary actions are blue underlined links.", "section": "colors" },
+      { "name": "The Ground-Checked Link Rule", "body": "Blue on woodland green falls to 4.4:1, so links on a wood ground darken locally (#1d4f7b) and wood-ground notes use a deep green (#2f4a22). These are contrast corrections scoped to that panel, not palette tokens.", "section": "colors" },
+      { "name": "The Map Lettering Rule", "body": "Sans for what labels the sheet (titles, legends, data, controls), serif for what is named or read (places, prose), italic serif only for water.", "section": "typography" },
+      { "name": "The Width Axis Rule", "body": "Width 125 is for caps (name, wordmark, legend titles); width 112 is for mixed-case titles. Do not stretch body text.", "section": "typography" },
+      { "name": "The Printed Depth Rule", "body": "Frame with neat lines and paper halos; shadows stay soft, diffuse and ink-tinted, never offset hard edges.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** give every new element the color of its map meaning: red for route or the single action, blue for links and water, magenta for revision, brown for terrain, otherwise ink.",
+      "**Do** open each section below the sheet with the ticked neat-line rule, a Spectral headline and an italic intro.",
+      "**Do** frame grouped content with ink borders and double neat lines rather than cards with radius.",
+      "**Do** set labels, data and controls in Archivo, names and prose in Spectral, and water names in spaced Spectral italic.",
+      "**Do** halo map labels in paper (4px stroke under fill) so they read over linework.",
+      "**Do** honor reduced motion: contours and route appear drawn, with no animation."
+    ],
+    "donts": [
+      "**Don't** fill more than one control per view with survey red.",
+      "**Don't** round panels, frames or figures; radius stops at the 2px button and focus ring.",
+      "**Don't** use hard offset shadows; depth is neat lines and soft ink-tinted shadows.",
+      "**Don't** set water-blue text on the woodland field without the local darker link color.",
+      "**Don't** use stock imagery or decorative illustration; the terrain is generated and the portrait is the only photograph.",
+      "**Don't** apply this system to `/consulting` until that page is deliberately migrated."
+    ]
+  }
+}

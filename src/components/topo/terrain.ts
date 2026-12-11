@@ -130,9 +130,9 @@ export const TALL: SheetLayout = {
   summit: { u: 0.3, v: 0.3, size: 132 },
   lake: { u: 0.16, v: 0.8, rx: 0.12, ry: 0.08 },
   route: [
-    { u: 0.9, v: 0.92, label: "Nationwide", sub: "2016", anchor: "end", dy: -12 },
-    { u: 0.62, v: 0.8, label: "Lettuce Innovate", sub: "2020", anchor: "end" },
-    { u: 0.86, v: 0.62, label: "Bowhead", sub: "2022", anchor: "end" },
-    { u: 0.66, v: 0.47, label: "RetroFlow", sub: "2025", anchor: "start" },
+    { u: 0.92, v: 0.93, label: "Nationwide", sub: "2016", anchor: "end", dy: -12 },
+    { u: 0.58, v: 0.84, label: "Lettuce Innovate", sub: "2020", anchor: "end" },
+    { u: 0.88, v: 0.71, label: "Bowhead", sub: "2022", anchor: "end" },
+    { u: 0.64, v: 0.6, label: "RetroFlow", sub: "2025", anchor: "start" },
   ],
 };
