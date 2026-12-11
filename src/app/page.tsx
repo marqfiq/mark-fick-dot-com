@@ -1,417 +1,315 @@
-import Navbar from "../components/Navbar";
-import ScrollReveal from "../components/ScrollReveal";
+import { Archivo, Spectral } from "next/font/google";
+import TopoSheet from "../components/topo/TopoSheet";
+import { WIDE, TALL } from "../components/topo/terrain";
+import "./home.css";
+
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-label", display: "swap" });
+const spectral = Spectral({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-text",
+  display: "swap",
+});
+
+const LINKEDIN = "https://linkedin.com/in/mark-fick";
+const EMAIL = "mailto:markfick31415@gmail.com";
+const GITHUB = "https://github.com/marqfiq";
+
+// Stamped at build time, so every deploy carries its own revision date.
+const REVISED = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+const route = [
+  {
+    years: "2025 – now",
+    role: "Founding Engineer, Full Stack",
+    org: "RetroFlow",
+    body: "Built and shipped a production SaaS platform end to end with React, Firebase, Stripe and LLM APIs, growing organically to 1,600 monthly active users. Owned data modeling, authentication, subscription billing and real-time collaboration.",
+  },
+  {
+    years: "2022 – 2025",
+    role: "Senior Software Engineer, Data Platforms",
+    org: "Bowhead",
+    body: "Owned data integrity across major system migrations, built automated ingestion pipelines and reconciliation reporting, and shipped internal operations tools as the company scaled toward IPO.",
+  },
+  {
+    years: "2020 – 2022",
+    role: "Software Engineering Consultant",
+    org: "Lettuce Innovate",
+    body: "Led technical engagements from discovery to handoff, building custom data and software solutions and automating manual financial and reporting processes.",
+  },
+  {
+    years: "2018 – 2020",
+    role: "Software Engineer, Analytics",
+    org: "Nationwide",
+    body: "Automated finance business processes with data engineering and BI, and developed validation algorithms for general ledger entries to catch risks and anomalies.",
+  },
+  {
+    years: "2016 – 2018",
+    role: "Software Engineer, Finance Data Governance",
+    org: "Nationwide",
+    body: "Ran risk and control analysis on financial data streams, built forecasting models for revenue and expenses, and standardized financial data pipelines.",
+  },
+];
+
+const toolkit: [string, string][] = [
+  ["Stack", "TypeScript, Python, React, Node.js"],
+  ["Data", "SQL, ETL/ELT, data modeling, analytics pipelines"],
+  ["Infra", "Firebase, Postgres, AWS, Azure"],
+  ["Systems", "Real-time apps, event-driven architecture"],
+  ["Product", "Analytics instrumentation, funnel design, experimentation"],
+  ["AI", "LLM APIs, agent workflows"],
+];
+
+function Arrow() {
+  return (
+    <svg className="topo-arrow" viewBox="0 0 20 12" aria-hidden="true">
+      <path d="M1 6h16M12 1.5 17.5 6 12 10.5" />
+    </svg>
+  );
+}
+
+function Summit() {
+  return (
+    <svg className="topo-glyph" viewBox="0 0 24 20" aria-hidden="true">
+      <path d="M12 2 22 18H2Z" />
+      <circle cx="12" cy="13" r="1.6" />
+    </svg>
+  );
+}
+
+function Ticks() {
+  // Graticule ticks along a neat line, used as section rules.
+  return <div className="topo-rule" aria-hidden="true" />;
+}
 
 export default function Home() {
   return (
-    <main className="w-full">
-      {/* Hero Section */}
-      <section id="about" className="w-full bg-bg min-h-[100dvh] flex flex-col">
-        <div className="max-w-[860px] w-full mx-auto px-[20px] shrink-0">
-          <Navbar />
-        </div>
-        <ScrollReveal fadeOnly className="flex-1 flex flex-col">
-          <div className="max-w-[860px] w-full mx-auto px-[20px] pt-[32px] pb-[72px] flex-1 flex flex-col justify-center items-start">
-            <img
-              src="/profile.jpg"
-              alt="Mark Fick"
-              className="w-[124px] h-[124px] md:w-[172px] md:h-[172px] object-cover rounded-[16px] md:rounded-[20px] mb-[32px] border border-border-2 transition-all duration-300"
-            />
-            {/* Converted header sizing to use dynamic base relative rem scaling */}
-            <h1 className="font-serif text-[clamp(1.5rem,14vw,3rem)] whitespace-nowrap font-normal leading-[0.95] tracking-[-0.04em] text-text-head m-0 mb-[36px]">
-              Hi, <em className="italic text-accent-rose">I'm Mark</em>
-            </h1>
-            <div className="flex flex-col gap-5 text-base text-text-body leading-[1.65] font-normal">
-              <p>
-                I'm a technical founder and builder based in Seattle.
+    <div className={`topo ${archivo.variable} ${spectral.variable}`}>
+      <a className="topo-skip" href="#main">
+        Skip to content
+      </a>
+
+      <header className="topo-margin topo-margin--top">
+        <a className="topo-wordmark" href="#top" aria-label="Mark Fick, back to top">
+          Mark Fick
+        </a>
+        <nav aria-label="Sections">
+          <ul className="topo-nav">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#route">Experience</a></li>
+            <li><a href="/consulting">Consulting</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section id="top" className="topo-hero" aria-labelledby="hero-name">
+          <div className="topo-frame">
+            <span className="topo-coord topo-coord--tl" aria-hidden="true">47°37′30″</span>
+            <span className="topo-coord topo-coord--tr" aria-hidden="true">122°20′</span>
+            <span className="topo-coord topo-coord--bl" aria-hidden="true">122°22′30″</span>
+            <span className="topo-coord topo-coord--br" aria-hidden="true">47°35′</span>
+
+            <TopoSheet layout={WIDE} className="topo-only-wide" />
+            <TopoSheet layout={TALL} className="topo-only-tall" />
+
+            <div className="topo-titleblock">
+              <h1 id="hero-name" className="topo-name">Mark Fick</h1>
+              <p className="topo-role">Technical founder and builder · Seattle, Washington</p>
+              <p className="topo-lede">
+                I find where software teams lose time to friction, then build the products and systems that
+                remove it. Ten years of engineering, from finance data systems to building RetroFlow.
               </p>
-              <p>
-                I'm currently building <strong className="text-text-strong font-medium">RetroFlow</strong>, a platform designed to help teams surface and resolve friction in their development process - especially as AI increases the volume and speed of output. I focus on turning real workflow problems into products and systems that teams can actually use.
-              </p>
-              <p>
-                Outside of that, I spend my time tinkering with side projects, traveling, or enjoying a good cup of coffee.
+              <div className="topo-actions">
+                <a className="topo-button" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                  Connect on LinkedIn
+                  <Arrow />
+                </a>
+                <a className="topo-link" href={EMAIL}>
+                  or send an email
+                </a>
+              </div>
+              <p className="topo-colophon">
+                <span className="topo-revised">Revised {REVISED}</span>
+                <span>Contour interval 100 feet</span>
               </p>
             </div>
 
-            <a
-              href="https://linkedin.com/in/mark-fick"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-8 text-sm text-text-mid font-medium hover:text-text-head transition-colors group"
-            >
-              linkedin
-              <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-        </ScrollReveal>
-      </section>
-
-      {/* What I'm up to Section - Alternating Color */}
-      {/* <ScrollReveal>
-        <section className="w-full bg-bg-alt">
-          <div className="max-w-[860px] mx-auto px-[20px] py-[72px]">
-            <div className="flex items-center gap-4 mb-[48px]">
-              <h2 className="font-serif text-2xl font-bold text-text-head tracking-[0.01em] whitespace-nowrap">
-                What I'm up to
-              </h2>
-              <div className="flex-1 h-[0.5px] bg-border"></div>
-            </div>
-
-            <div className="flex flex-col gap-5 text-base text-text-body leading-[1.65] max-w-[620px] font-normal">
-              <p>
-                I'm building <strong className="text-text-strong font-medium">RetroFlow</strong> — a platform that helps engineering teams surface and fix the friction in how they actually work.
-              </p>
-              <p>
-                Most of my thinking right now is about what AI is doing to software development. Increased output is shifting the bottleneck away from writing code and toward review, coordination, and decision-making. RetroFlow is how I'm exploring and solving that in practice.
-              </p>
-              <p>
-                Beyond that, I'm experimenting at the intersection of AI and engineering systems — how tools become more autonomous, how development processes evolve, and what infrastructure teams actually need as they scale.
-              </p>
-              <p>
-                <strong className="text-text-strong font-medium">What I'm good at:</strong> I pick up quickly on how systems behave - especially where they break under pressure. Give me a short amount of time with a team or workflow and I'll have a working model of where the friction is coming from and what's worth fixing. I love building simple, practical solutions that fit into how teams already work rather than layering new process on top.
-              </p>
-            </div>
-
-            <a
-              href="https://retroflow.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-8 text-sm text-text-mid font-medium hover:text-text-head transition-colors group"
-            >
-              Find out more at retroflow.io
-              <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
+            <aside className="topo-legend" aria-label="Map legend">
+              <h2 className="topo-legend-title">Legend</h2>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 36 10" aria-hidden="true"><path className="lg-route" d="M1 5h34" /></svg>
+                  Career route, 2016 to now
+                </li>
+                <li>
+                  <svg viewBox="0 0 36 10" aria-hidden="true"><circle className="lg-waypoint" cx="18" cy="5" r="4" /></svg>
+                  Waypoint: where I worked
+                </li>
+                <li>
+                  <svg viewBox="0 0 36 14" aria-hidden="true"><path className="lg-bm" d="M18 1l7 12H11Z" /></svg>
+                  Benchmark: me, today
+                </li>
+                <li>
+                  <svg viewBox="0 0 36 10" aria-hidden="true"><path className="lg-index" d="M1 6c8-5 12 3 20-1s10-2 14 0" /></svg>
+                  Index contour, every 500 ft
+                </li>
+              </ul>
+            </aside>
           </div>
         </section>
-      </ScrollReveal> */}
 
-      {/* Building Section - Alternating Color */}
-      <ScrollReveal>
-        <section className="w-full bg-bg-alt">
-          <div className="max-w-[860px] mx-auto px-[20px] py-[72px]">
-            <div className="flex items-center gap-4 mb-[48px]">
-              <h2 className="font-serif text-2xl font-bold text-text-head tracking-[0.01em] whitespace-nowrap">
-                Past Projects
-              </h2>
-              <div className="flex-1 h-[0.5px] bg-border"></div>
+        <section id="projects" className="topo-section" aria-labelledby="projects-title">
+          <Ticks />
+          <h2 id="projects-title" className="topo-h2">Built along the way</h2>
+          <p className="topo-intro">
+            Products I&rsquo;ve shipped, and what each one is for.
+          </p>
+
+          <article className="topo-summit">
+            <div className="topo-summit-head">
+              <Summit />
+              <div>
+                <h3 className="topo-h3">RetroFlow</h3>
+                <p className="topo-summit-note">Current summit · 2025 to now</p>
+              </div>
             </div>
-
-            <div className="flex flex-col pb-8 mb-8 border-b-[0.5px] border-border-2 last:border-b-0 last:pb-0 last:mb-0">
-              <div className="flex justify-between items-baseline mb-2">
-                <div className="font-mono text-muted-3 text-xs">01</div>
-                <a href="https://retroflow.io" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-2 transition-colors duration-150 hover:text-text-head">
-                  retroflow.io
-                </a>
-              </div>
-              <div className="flex justify-between items-baseline mb-3">
-                <div className="text-xl font-medium text-text-head tracking-[-0.02em]">
-                  RetroFlow
-                </div>
-                <span className="font-mono text-xs text-muted-3">
-                  &nbsp;
-                </span>
-              </div>
-              <p className="text-sm text-muted-1 leading-[1.6] w-full max-w-none">
-                Retrospective tooling for engineering teams. Async-first, built around the feedback
-                loops that actually change how teams work.
+            <div className="topo-summit-body">
+              <p>
+                A platform that helps engineering teams surface and resolve the friction in how they actually
+                work. As AI speeds up how much code gets written, the bottleneck moves to review, coordination
+                and decisions. RetroFlow is where I work on that in practice: async-first retrospectives built
+                around the feedback loops that change how a team operates.
               </p>
-            </div>
-
-            <div className="flex flex-col pb-8 mb-8 border-b-[0.5px] border-border-2">
-              <div className="flex justify-between items-baseline mb-2">
-                <div className="font-mono text-muted-3 text-xs">02</div>
-                <a href="https://ambryjournal.com" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-2 transition-colors duration-150 hover:text-text-head">
-                  ambryjournal.com
-                </a>
-              </div>
-              <div className="flex justify-between items-baseline mb-3">
-                <div className="text-xl font-medium text-text-head tracking-[-0.02em]">
-                  Ambry Journal
-                </div>
-                <span className="font-mono text-xs text-muted-3">
-                  &nbsp;
-                </span>
-              </div>
-              <p className="text-sm text-muted-1 leading-[1.6] w-full max-w-none">
-                A simple journaling app I built for my partner. It started as a personal project and became a product I'm proud of.
+              <p>
+                I built it end to end, from data model to billing. It has grown organically to 1,600 monthly
+                active users.
               </p>
+              <a className="topo-link topo-link--strong" href="https://retroflow.io" target="_blank" rel="noopener noreferrer">
+                retroflow.io <Arrow />
+              </a>
             </div>
+          </article>
 
-            <div className="flex flex-col pb-8 mb-8 border-b-[0.5px] border-border-2">
-              <div className="flex justify-between items-baseline mb-2">
-                <div className="font-mono text-muted-3 text-xs">03</div>
-                <a href="https://retroflow.io/ai-context-audit" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-2 transition-colors duration-150 hover:text-text-head">
-                  retroflow.io/ai-context-audit
-                </a>
+          <div className="topo-gazetteer">
+            <article className="topo-entry">
+              <h3 className="topo-h3">Ambry Journal</h3>
+              <a className="topo-url" href="https://ambryjournal.com" target="_blank" rel="noopener noreferrer">ambryjournal.com</a>
+              <p>
+                A simple journaling app I built for my partner. It started as a personal project and became a
+                product I&rsquo;m proud of.
+              </p>
+            </article>
+
+            <article className="topo-entry topo-entry--figure">
+              <div>
+                <h3 className="topo-h3">Agent Context Audit</h3>
+                <a className="topo-url" href="https://retroflow.io/ai-context-audit" target="_blank" rel="noopener noreferrer">retroflow.io/ai-context-audit</a>
+                <p>
+                  A focused audit that turns scattered repo knowledge into reusable context for AI coding agents:
+                  architecture, workflows, conventions, known pitfalls and risk areas, so agents start with what
+                  they need instead of rediscovering the codebase.
+                </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1.12fr] gap-6 items-start mt-1">
-                <div className="flex flex-col">
-                  <h3 className="text-xl font-medium text-text-head tracking-[-0.02em] mb-3">
-                    Agent Context Audit
+              <a className="topo-figure" href="https://retroflow.io/ai-context-audit" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                <img src="/agent-context-audit.png" alt="" loading="lazy" width={1600} height={900} />
+              </a>
+            </article>
+
+            <article className="topo-entry topo-entry--figure topo-entry--flip">
+              <div>
+                <h3 className="topo-h3">AI Project ROI</h3>
+                <a className="topo-url" href="https://retroflow.io/ai-project-roi" target="_blank" rel="noopener noreferrer">retroflow.io/ai-project-roi</a>
+                <p>
+                  A feasibility and ROI calculator for deciding whether an AI project is worth building. It scores
+                  readiness across data quality, stakeholders and complexity, and lays out implementation paths
+                  with estimated hours and value saved.
+                </p>
+              </div>
+              <a className="topo-figure" href="https://retroflow.io/ai-project-roi" target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                <img src="/ai-project-roi.png" alt="" loading="lazy" width={1600} height={900} />
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section id="route" className="topo-section" aria-labelledby="route-title">
+          <Ticks />
+          <h2 id="route-title" className="topo-h2">The route so far</h2>
+          <p className="topo-intro">
+            Ten years across finance data, consulting, and building a product from the ground up.
+          </p>
+          <ol className="topo-route-log">
+            {route.map((r) => (
+              <li key={r.years}>
+                <p className="topo-years">{r.years}</p>
+                <div className="topo-stop">
+                  <h3 className="topo-h3 topo-h3--sm">
+                    {r.role} <span className="topo-org">· {r.org}</span>
                   </h3>
-                  <p className="text-sm text-muted-1 leading-[1.6] w-full max-w-none">
-                    A focused audit that turns scattered repo knowledge into reusable context for AI coding agents: architecture, workflows, conventions, known pitfalls, and risk areas, so agents start with the context they need instead of rediscovering the codebase from scratch.
-                  </p>
+                  <p>{r.body}</p>
                 </div>
-                <a
-                  href="https://retroflow.io/ai-context-audit"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative group overflow-hidden rounded-[12px] border border-border-2 aspect-[16/9] w-full bg-surface shadow-md block"
-                >
-                  <img
-                    src="/agent-context-audit.png"
-                    alt="Agent Context Audit"
-                    className="w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.05]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </a>
-              </div>
-            </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-            <div className="flex flex-col pb-8 mb-8 border-b-[0.5px] border-border-2 last:border-b-0 last:pb-0 last:mb-0">
-              <div className="flex justify-between items-baseline mb-2">
-                <div className="font-mono text-muted-3 text-xs">04</div>
-                <a href="https://retroflow.io/ai-project-roi" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-muted-2 transition-colors duration-150 hover:text-text-head">
-                  retroflow.io/ai-project-roi
-                </a>
+        <section id="toolkit" className="topo-section topo-section--split" aria-labelledby="toolkit-title">
+          <Ticks />
+          <div>
+            <h2 id="toolkit-title" className="topo-h2">Toolkit</h2>
+            <p className="topo-intro">What I reach for, read like a map legend.</p>
+          </div>
+          <dl className="topo-toolkit">
+            {toolkit.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1.12fr] gap-6 items-start mt-1">
-                <div className="flex flex-col">
-                  <h3 className="text-xl font-medium text-text-head tracking-[-0.02em] mb-3">
-                    AI Project ROI
-                  </h3>
-                  <p className="text-sm text-muted-1 leading-[1.6] w-full max-w-none">
-                    A feasibility and ROI calculator designed to help teams analyze whether an AI project is actually worth building. It scores readiness across data quality, stakeholders, and complexity, outlining clear implementation paths with estimated hours and value saved.
-                  </p>
-                </div>
-                <a
-                  href="https://retroflow.io/ai-project-roi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative group overflow-hidden rounded-[12px] border border-border-2 aspect-[16/9] w-full bg-surface shadow-md block"
-                >
-                  <img
-                    src="/ai-project-roi.png"
-                    alt="AI Project ROI"
-                    className="w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.05]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                </a>
-              </div>
-            </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="topo-section" aria-labelledby="inset-title">
+          <div className="topo-inset">
+            <h2 id="inset-title" className="topo-inset-title">Separately: the Engineering Handoff Sprint</h2>
+            <p>
+              With Helen He, I run a fixed two-week engagement that connects the coding agents a team already uses
+              to its Jira, Confluence and code, so rough feature requests become implementation-ready tickets.
+            </p>
+            <a className="topo-link topo-link--strong" href="/consulting">
+              See how the Sprint works <Arrow />
+            </a>
           </div>
         </section>
-      </ScrollReveal>
 
-      {/* Background Section - Standard Color */}
-      <ScrollReveal>
-        <section id="work" className="w-full bg-bg">
-          <div className="max-w-[860px] mx-auto px-[20px] py-[72px]">
-            <div className="flex items-center gap-4 mb-[48px]">
-              <h2 className="font-serif text-2xl font-bold text-text-head tracking-[0.01em] whitespace-nowrap">
-                Experience
-              </h2>
-              <div className="flex-1 h-[0.5px] bg-border"></div>
-            </div>
-
-            <div className="flex flex-col gap-8">
-              <div className="flex flex-col">
-                <div className="flex justify-between items-baseline gap-4 mb-2">
-                  <div className="text-base text-text-head font-normal">Founding Engineer, Full Stack &ndash; Retroflow</div>
-                  <span className="font-mono text-xs text-muted-3 shrink-0">2025 &ndash; Present</span>
-                </div>
-                <div className="text-sm text-muted-2 leading-[1.6] w-full">Built and shipped a production SaaS platform end-to-end using React, Firebase, Stripe, and LLM APIs, growing organically to 1,600 monthly active users; owned data modeling, authentication, subscription billing, and real-time collaboration.</div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex justify-between items-baseline gap-4 mb-2">
-                  <div className="text-base text-text-head font-normal">Senior Software Engineer, Data Platforms &ndash; Bowhead</div>
-                  <span className="font-mono text-xs text-muted-3 shrink-0">2022 &ndash; 2025</span>
-                </div>
-                <div className="text-sm text-muted-2 leading-[1.6] w-full">Owned data integrity across major system migrations, built automated ingestion pipelines and reconciliation reporting, and shipped internal operations tools as the company scaled toward IPO.</div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex justify-between items-baseline gap-4 mb-2">
-                  <div className="text-base text-text-head font-normal">Software Engineering Consultant &ndash; Lettuce Innovate</div>
-                  <span className="font-mono text-xs text-muted-3 shrink-0">2020 &ndash; 2022</span>
-                </div>
-                <div className="text-sm text-muted-2 leading-[1.6] w-full">Led technical engagements from discovery to handoff, building custom data and software solutions and automating manual financial and reporting processes.</div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex justify-between items-baseline gap-4 mb-2">
-                  <div className="text-base text-text-head font-normal">Software Engineer, Analytics &ndash; Nationwide</div>
-                  <span className="font-mono text-xs text-muted-3 shrink-0">2018 &ndash; 2020</span>
-                </div>
-                <div className="text-sm text-muted-2 leading-[1.6] w-full">Automated finance business processes using data engineering and BI, developing validation algorithms for general ledger entries to catch risks and anomalies.</div>
-              </div>
-              <div className="flex flex-col">
-                <div className="flex justify-between items-baseline gap-4 mb-2">
-                  <div className="text-base text-text-head font-normal">Software Engineer, Finance Data Governance &ndash; Nationwide</div>
-                  <span className="font-mono text-xs text-muted-3 shrink-0">2016 &ndash; 2018</span>
-                </div>
-                <div className="text-sm text-muted-2 leading-[1.6] w-full">Conducted risk and control analysis on financial data streams, built forecasting models for revenue and expenses, and standardized financial data pipelines.</div>
-              </div>
-            </div>
-
-            <div className="text-sm text-muted-2 mt-10 mb-3">Technologies I've worked with</div>
-            <div className="flex flex-col gap-[10px]">
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">Stack</span>
-                <span className="font-mono text-xs text-muted-2">TypeScript, Python, React, Node.js</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">Data</span>
-                <span className="font-mono text-xs text-muted-2">SQL, ETL/ELT, data modeling, analytics pipelines</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">Infra</span>
-                <span className="font-mono text-xs text-muted-2">Firebase, Postgres, AWS, Azure</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">Systems</span>
-                <span className="font-mono text-xs text-muted-2">real-time apps, event-driven architecture</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">Product</span>
-                <span className="font-mono text-xs text-muted-2">analytics instrumentation, funnel design, experimentation</span>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-xs text-muted-3 w-[70px] shrink-0">AI</span>
-                <span className="font-mono text-xs text-muted-2">LLM APIs, agent workflows</span>
-              </div>
-            </div>
+        <section id="contact" className="topo-close" aria-labelledby="contact-title">
+          <Ticks />
+          <h2 id="contact-title" className="topo-close-title">Say hello.</h2>
+          <p className="topo-close-body">
+            Whether you&rsquo;d like to work with me or find out more about what I&rsquo;m building, I&rsquo;d love to
+            hear from you. Outside of work I&rsquo;m usually tinkering with a side project, traveling, or finding a good
+            cup of coffee.
+          </p>
+          <div className="topo-actions">
+            <a className="topo-button" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+              Connect on LinkedIn
+              <Arrow />
+            </a>
+            <a className="topo-link" href={EMAIL}>Email</a>
+            <a className="topo-link" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </section>
-      </ScrollReveal>
+      </main>
 
-      {/* Writing Section - Alternating Color */}
-      {/* <section id="writing" className="w-full bg-bg">
-        <div className="max-w-[860px] mx-auto px-[20px] py-[72px]">
-          <div className="flex items-center gap-4 mb-[48px]">
-            <h2 className="font-serif text-2xl font-bold text-text-head tracking-[0.01em] whitespace-nowrap">
-              Thinking & Writing
-            </h2>
-            <div className="flex-1 h-[0.5px] bg-border"></div>
-            <a
-              href="/writing"
-              className="font-mono text-xs text-muted-2 whitespace-nowrap transition-colors duration-150 hover:text-text-head hidden md:block"
-            >
-              see all &rarr;
-            </a>
-          </div>
-
-          <div className="grid grid-cols-[1fr_auto] gap-6 items-baseline pb-[24px] mb-[24px] border-b-[0.5px] border-border-2 last:border-b-0 last:pb-0 last:mb-0">
-            <a
-              href="#"
-              className="text-lg text-text-mid font-normal leading-[1.4] transition-colors duration-150 hover:text-text-head"
-            >
-              Why I stopped building features and started counting users
-            </a>
-            <span className="font-mono text-xs text-muted-3 whitespace-nowrap">Apr 2025</span>
-          </div>
-          <div className="grid grid-cols-[1fr_auto] gap-6 items-baseline pb-[24px] mb-[24px] border-b-[0.5px] border-border-2 last:border-b-0 last:pb-0 last:mb-0">
-            <a
-              href="#"
-              className="text-lg text-text-mid font-normal leading-[1.4] transition-colors duration-150 hover:text-text-head"
-            >
-              What a 37k-impression post taught me about positioning copy
-            </a>
-            <span className="font-mono text-xs text-muted-3 whitespace-nowrap">Mar 2025</span>
-          </div>
-          <div className="grid grid-cols-[1fr_auto] gap-6 items-baseline pb-[24px] border-b-[0.5px] border-border-2 last:border-b-0 last:pb-0">
-            <a
-              href="#"
-              className="text-lg text-text-mid font-normal leading-[1.4] transition-colors duration-150 hover:text-text-head"
-            >
-              Building a repeatable content system for a one-person company
-            </a>
-            <span className="font-mono text-xs text-muted-3 whitespace-nowrap">Feb 2025</span>
-          </div>
-
-          <div className="mt-8 text-right md:hidden">
-            <a
-              href="/writing"
-              className="font-mono text-xs text-muted-2 whitespace-nowrap transition-colors duration-150 hover:text-text-head"
-            >
-              see all &rarr;
-            </a>
-          </div>
-        </div>
-      </section> */}
-
-      {/* Get in Touch Section - Alternating Color */}
-      <ScrollReveal>
-        <section id="contact" className="w-full bg-bg-alt">
-          <div className="max-w-[860px] mx-auto px-[20px] py-[72px]">
-            <div className="flex items-center gap-4 mb-[48px]">
-              <h2 className="font-serif text-2xl font-bold text-text-head tracking-[0.01em] whitespace-nowrap">
-                Get in Touch
-              </h2>
-              <div className="flex-1 h-[0.5px] bg-border"></div>
-            </div>
-
-            <div className="flex flex-col gap-8 max-w-[540px]">
-              <p className="text-base text-text-body leading-[1.65] font-normal">
-                Whether you'd like to work with me or find out more about what I'm working on, I'd love to hear from you.
-              </p>
-              <div className="flex flex-wrap items-center gap-6 md:gap-8">
-                <a
-                  href="mailto:markfick31415@gmail.com"
-                  className="inline-flex items-center gap-2 text-sm text-text-mid font-medium hover:text-text-head transition-colors group"
-                >
-                  Email
-                  <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-                <a
-                  href="https://linkedin.com/in/mark-fick"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-text-mid font-medium hover:text-text-head transition-colors group"
-                >
-                  LinkedIn
-                  <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Footer - Standard Color */}
-      <footer className="w-full bg-bg-dark border-t border-border-2">
-        <div className="max-w-[860px] mx-auto px-[20px] py-12 flex flex-col items-center gap-5">
-          <div className="flex flex-wrap justify-center items-center gap-4">
-            <a
-              href="https://linkedin.com/in/mark-fick"
-              className="font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head"
-            >
-              linkedin
-            </a>
-            <span className="font-mono text-sm text-muted-3">|</span>
-            <a
-              href="https://github.com/marqfiq"
-              className="font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head"
-            >
-              github
-            </a>
-            <span className="font-mono text-sm text-muted-3">|</span>
-            <a
-              href="mailto:markfick31415@gmail.com"
-              className="font-mono text-sm text-muted-2 transition-colors duration-150 hover:text-text-head"
-            >
-              email
-            </a>
-          </div>
-          <span className="font-mono text-sm text-text-body font-medium tracking-[0.02em]">Mark Fick</span>
-        </div>
+      <footer className="topo-margin topo-margin--bottom">
+        <span>Mark Fick · Seattle, Washington</span>
+        <span>47°36′N 122°20′W</span>
+        <span className="topo-revised">Revised {REVISED}</span>
+        <span>Terrain generated, not surveyed</span>
       </footer>
-    </main>
+    </div>
   );
 }
