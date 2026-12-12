@@ -186,6 +186,18 @@ body {
   0%, 40% { text-shadow: 0 0 18px var(--c); }
 }
 
+/* Placeholder for a group with nothing in it yet. */
+.work-empty {
+  margin: 0;
+  padding: 18px 16px;
+  border: 1px dashed color-mix(in srgb, var(--c) 45%, var(--border));
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted-2);
+}
+
 .work-cards {
   display: grid;
   gap: 12px;

@@ -5,11 +5,12 @@ const EXPERIENCE = "https://www.linkedin.com/in/mark-fick/details/experience/";
 
 // One color per category: its label, its card titles, its segment of the
 // stripe, and the bio links that point to it.
-const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867" };
+const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867", ideas: "#d28fab" };
 
 type Work = { label: string; href: string; image: string; note: string };
 // `span` is how many of the four desktop columns the group takes.
-type Group = { key: string; label: string; color: string; span: number; items: Work[] };
+// `empty` is shown in place of cards while a group has none.
+type Group = { key: string; label: string; color: string; span: number; items: Work[]; empty?: string };
 
 const WORK: Group[] = [
   {
@@ -31,16 +32,26 @@ const WORK: Group[] = [
     span: 2,
     items: [
       { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A private journaling space" },
+      { label: "Patchwork", href: "https://patchwork-8c647.web.app", image: "/menu/patchwork.webp", note: "An experimental simulated world" },
     ],
+  },
+  {
+    key: "ideas",
+    label: "Ideas",
+    color: C.ideas,
+    span: 2,
+    items: [],
+    empty: "Nothing published yet.",
   },
   {
     key: "games",
     label: "Games",
     color: C.games,
-    span: 2,
+    span: 4,
     items: [
       { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Customizable property trading" },
       { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Railroad strategy" },
+      { label: "Puddle Pond", href: "https://puddle-pond.web.app/new", image: "/menu/puddle-pond.webp", note: "Pick an axolotl friend" },
     ],
   },
 ];
@@ -121,6 +132,7 @@ export default function Home() {
             {WORK.map((g) => (
               <div key={g.key} id={g.key} className="work-group" style={{ ["--c" as string]: g.color, ["--span" as string]: g.span }}>
                 <h3 className="work-group-label">{g.label}</h3>
+                {g.empty && g.items.length === 0 && <p className="work-empty">{g.empty}</p>}
                 <ul className="work-cards">
                   {g.items.map((it) => (
                     <li key={it.label}>
