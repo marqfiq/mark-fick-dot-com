@@ -147,56 +147,59 @@ body {
   opacity: 0.25;
 }
 
-/* Tabs stay on one row. Where they don't fit (phones, narrow windows) the row
-   scrolls sideways, with a fade at the right edge hinting there's more. */
+/* Tabs: always one row, always fully visible, never scrolling or wrapping.
+   - Phones (<640px): the tabs split the full width evenly, normal case, no carets.
+   - 640–959px: a row of pills, normal case, so all five fit.
+   - 960px and up: the uppercase, letter-spaced pills. */
 .site-menu-tabs {
-  display: flex;
-  gap: 0.375rem;
-  margin: 0 -20px;
-  padding: 0 20px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  /* A tapped tab scrolls in clear of both fades. */
-  scroll-padding-inline: 24px 52px;
-  /* The left fade covers only the row's padding at rest, so it shows only once scrolled. */
-  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 44px), transparent);
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 -8px;
 }
-.site-menu-tabs::-webkit-scrollbar {
-  display: none;
-}
-.site-menu-tabs > * {
-  flex: 0 0 auto;
-}
-.site-menu-tabs > :last-child {
-  margin-right: 28px;
-}
-@media (min-width: 640px) {
-  .site-menu-tabs {
-    gap: 0.5rem;
-  }
-}
-
 .site-menu-tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.4rem 0.7rem;
-  font-size: 0.66rem;
+  padding: 0.5rem 2px;
+  font-size: min(0.72rem, 3.15vw);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--text-mid);
   background: transparent;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
+.site-menu-caret {
+  display: none;
+  width: 0.6rem;
+  height: 0.4rem;
+  transition: transform 0.25s ease;
+}
 @media (min-width: 640px) {
+  .site-menu-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .site-menu-tab {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+  }
+  .site-menu-caret {
+    display: block;
+  }
+}
+@media (min-width: 960px) {
   .site-menu-tab {
     padding: 0.4rem 0.95rem;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 }
 .site-menu-tab:hover {
@@ -211,11 +214,6 @@ body {
 .site-menu-tab:focus-visible {
   outline: 2px solid var(--c);
   outline-offset: 2px;
-}
-.site-menu-caret {
-  width: 0.6rem;
-  height: 0.4rem;
-  transition: transform 0.25s ease;
 }
 .site-menu-tab[aria-expanded="true"] .site-menu-caret {
   transform: rotate(180deg);
