@@ -120,3 +120,178 @@ body {
     animation: ticket-arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
   }
 }
+
+/* ---------- Homepage category menu (src/components/SiteMenu.tsx) ---------- */
+
+.site-menu {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* One segment per category, in its color. While a shelf is open, the other
+   segments step back so the open category's color leads. */
+.site-menu-stripe {
+  display: flex;
+  height: 4px;
+}
+.site-menu-stripe span {
+  flex: 1;
+  transition: opacity 0.3s ease;
+}
+.site-menu[data-open] .site-menu-stripe span:not([data-active]) {
+  opacity: 0.25;
+}
+
+.site-menu-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+@media (min-width: 640px) {
+  .site-menu-tab {
+    padding: 0.4rem 0.95rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+  }
+}
+.site-menu-tab:hover {
+  border-color: var(--c);
+  color: var(--text-head);
+}
+.site-menu-tab[aria-expanded="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--bg);
+}
+.site-menu-tab:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+.site-menu-caret {
+  width: 0.6rem;
+  height: 0.4rem;
+  transition: transform 0.25s ease;
+}
+.site-menu-tab[aria-expanded="true"] .site-menu-caret {
+  transform: rotate(180deg);
+}
+
+/* The shelf opens by animating its row from 0fr to 1fr, so it slides to the
+   height of its cards and pushes the page down rather than covering it. */
+.site-menu-shelf {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-menu-shelf > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.site-menu-shelf[data-active] {
+  grid-template-rows: 1fr;
+}
+
+.site-menu-cards {
+  display: flex;
+  gap: 14px;
+  margin: 0 auto;
+  padding: 4px 20px 22px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.site-menu-cards::-webkit-scrollbar {
+  display: none;
+}
+.site-menu-cards li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.site-menu-shelf[data-active] .site-menu-cards li {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(80ms + var(--i) * 45ms);
+}
+
+.site-menu-card {
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-menu-card:hover {
+  border-color: var(--c);
+  transform: translateY(-2px);
+}
+.site-menu-card:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: 2px;
+}
+.site-menu-card img,
+.site-menu-glyph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+.site-menu-glyph {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-style: italic;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface));
+}
+.site-menu-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+.site-menu-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c);
+}
+.site-menu-card-note {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--muted-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu-shelf,
+  .site-menu-cards li,
+  .site-menu-card {
+    transition: none !important;
+  }
+}

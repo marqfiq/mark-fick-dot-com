@@ -4,50 +4,67 @@ const LINKEDIN = "https://linkedin.com/in/mark-fick";
 const EMAIL = "mailto:markfick31415@gmail.com";
 const GITHUB = "https://github.com/marqfiq";
 
+// One color per category: its stripe segment, open tab and card titles.
 const MENU: MenuGroup[] = [
   {
+    key: "products",
     label: "Products",
+    color: "#8fb8e0",
     items: [
-      { label: "RetroFlow", href: "https://retroflow.io", note: "Async retrospectives for engineering teams" },
-      { label: "Ambry Journal", href: "https://ambryjournal.com", note: "A simple journaling app" },
+      { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Async retrospectives for engineering teams. 1,600 monthly users." },
+      { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A simple, private journaling space" },
     ],
   },
   {
+    key: "ai-tools",
     label: "AI tools",
+    color: "#9cc79a",
     items: [
-      { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", note: "Turns repo knowledge into context for AI agents" },
-      { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", note: "Is this AI project worth building?" },
+      { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", image: "/menu/agent-context-audit.webp", note: "Turns repo knowledge into context for AI agents" },
+      { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", image: "/menu/ai-project-roi.webp", note: "Is this AI project worth building?" },
     ],
   },
   {
+    key: "games",
     label: "Games",
+    color: "#e3b867",
     items: [
-      { label: "Mega Funopoly", href: "https://megafunopoly.web.app", note: "Property trading in any theme you can imagine" },
-      { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", note: "Build a railroad empire across 12 maps" },
+      { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Property trading in any theme you can imagine" },
+      { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Build a railroad empire across 12 maps" },
     ],
   },
-  { label: "Consulting", href: "/consulting" },
+  { key: "consulting", label: "Consulting", color: "#d28fab", href: "/consulting" },
   {
+    key: "elsewhere",
     label: "Elsewhere",
+    color: "#a99de3",
     items: [
-      { label: "LinkedIn", href: LINKEDIN },
-      { label: "GitHub", href: GITHUB },
-      { label: "Email", href: EMAIL },
+      { label: "LinkedIn", href: LINKEDIN, glyph: "in", note: "Where to connect" },
+      { label: "GitHub", href: GITHUB, glyph: "</>", note: "Code and experiments" },
+      { label: "Email", href: EMAIL, glyph: "@", note: "Say hello" },
     ],
   },
 ];
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** An inline link inside the bio: the claim is the link to its proof. */
-function L({ href, children }: { href: string; children: React.ReactNode }) {
-  const external = /^https?:/.test(href);
+const linkClass =
+  "text-text-head underline decoration-accent-rose/60 decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent-rose focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-rose";
+
+/**
+ * An inline link inside the bio: the claim is the link to its proof. With
+ * `menu`, it opens that category's shelf in the menu bar instead.
+ */
+function L({ href, menu, children }: { href?: string; menu?: string; children: React.ReactNode }) {
+  if (menu) {
+    return (
+      <a href={`#shelf-${menu}`} data-open-menu={menu} className={linkClass}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <a
-      href={href}
-      {...(external ? ext : {})}
-      className="text-text-head underline decoration-accent-rose/60 decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent-rose focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-rose"
-    >
+    <a href={href} {...(href && /^https?:/.test(href) ? ext : {})} className={linkClass}>
       {children}
     </a>
   );
@@ -62,11 +79,7 @@ const Arrow = () => (
 export default function Home() {
   return (
     <div className="flex min-h-[100dvh] flex-col">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-[1040px] px-5 py-4">
-          <SiteMenu groups={MENU} />
-        </div>
-      </header>
+      <SiteMenu groups={MENU} />
 
       <main className="mx-auto grid w-full max-w-[1040px] flex-1 gap-12 px-5 pb-20 pt-[clamp(48px,9vh,104px)] md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
         <div className="max-w-[620px]">
@@ -76,18 +89,14 @@ export default function Home() {
 
           <div className="mt-9 flex flex-col gap-6 font-serif text-[1.12rem] leading-[1.75] text-text-body">
             <p>
-              I&rsquo;m a software engineer who finds where teams lose time to friction and builds what removes
-              it. I built <L href="https://retroflow.io">RetroFlow</L>, an async retrospective tool now used by
-              1,600 people a month, and a couple of tools for teams adopting AI: one that{" "}
-              <L href="https://retroflow.io/ai-context-audit">turns a codebase into context AI agents can use</L>, and
-              one that{" "}
-              <L href="https://retroflow.io/ai-project-roi">tells you whether an AI project is worth building</L>.
+              I&rsquo;m a software engineer who finds friction and removes it. I built{" "}
+              <L href="https://retroflow.io">RetroFlow</L>, and a couple of{" "}
+              <L menu="ai-tools">tools for teams adopting AI</L>.
             </p>
             <p>
-              I&rsquo;ve been engineering for about ten years, starting in finance data systems. I also made{" "}
-              <L href="https://ambryjournal.com">a journaling app for my partner</L>, and a couple of online games to
-              play with friends: <L href="https://megafunopoly.web.app">Mega Funopoly</L> and{" "}
-              <L href="https://chugga-chugga-choo-choo-empire.web.app">Chugga Chugga Choo Choo Empire</L>.
+              I&rsquo;ve been an engineer for about ten years, from financial data systems to full-stack apps. I also
+              build side projects, like <L href="https://ambryjournal.com">a journaling app</L> and{" "}
+              <L menu="games">online board games</L>.
             </p>
             <p>
               If your team is losing time to thin tickets and scattered context, I run{" "}
