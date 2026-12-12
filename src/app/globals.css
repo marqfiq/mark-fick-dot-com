@@ -141,18 +141,13 @@ body {
   gap: 32px 24px;
   margin-top: 20px;
 }
-/* Four columns on desktop. A group spans as many as it has room for
-   (--span), and lays its own cards across those columns. */
+/* Desktop: each group on its own row, its cards four to a row. */
 @media (min-width: 760px) {
   .work-groups {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px 18px;
-  }
-  .work-group {
-    grid-column: span var(--span);
+    gap: 32px;
   }
   .work-group .work-cards {
-    grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
   }
 }

@@ -8,10 +8,9 @@ const EXPERIENCE = "https://www.linkedin.com/in/mark-fick/details/experience/";
 const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867", ideas: "#d28fab" };
 
 type Work = { label: string; href: string; image: string; note: string };
-// `span` is how many of the four desktop columns the group takes.
 // `empty` is shown in place of cards while a group has none.
 // `hidden` keeps a group out of the page (and the stripe) without deleting it.
-type Group = { key: string; label: string; color: string; span: number; items: Work[]; empty?: string; hidden?: boolean };
+type Group = { key: string; label: string; color: string; items: Work[]; empty?: string; hidden?: boolean };
 
 // What belongs in each group is defined in PRODUCT.md, "Homepage Categories".
 const ALL_GROUPS: Group[] = [
@@ -19,7 +18,6 @@ const ALL_GROUPS: Group[] = [
     key: "for-teams",
     label: "For engineering teams",
     color: C.teams,
-    span: 2,
     items: [
       { label: "Consulting", href: "/consulting", image: "/menu/consulting.webp", note: "Improve engineering workflows" },
       { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Better engineering retrospectives. 1,600 monthly users." },
@@ -29,7 +27,6 @@ const ALL_GROUPS: Group[] = [
     key: "independent",
     label: "Independent projects",
     color: C.independent,
-    span: 2,
     items: [
       { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A private journaling space" },
       { label: "Patchwork", href: "https://patchwork-8c647.web.app", image: "/menu/patchwork.webp", note: "An experimental simulated world" },
@@ -39,7 +36,6 @@ const ALL_GROUPS: Group[] = [
     key: "games",
     label: "Games",
     color: C.games,
-    span: 3,
     items: [
       { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Customizable property trading" },
       { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Railroad strategy" },
@@ -50,7 +46,6 @@ const ALL_GROUPS: Group[] = [
     key: "ideas",
     label: "Ideas",
     color: C.ideas,
-    span: 1,
     items: [],
     empty: "Nothing published yet.",
     // Hidden until the first piece of writing is published. To bring it
@@ -133,7 +128,7 @@ export default function Home() {
 
           <div className="work-groups">
             {WORK.map((g) => (
-              <div key={g.key} id={g.key} className="work-group" style={{ ["--c" as string]: g.color, ["--span" as string]: g.span }}>
+              <div key={g.key} id={g.key} className="work-group" style={{ ["--c" as string]: g.color }}>
                 <h3 className="work-group-label">{g.label}</h3>
                 {g.empty && g.items.length === 0 && <p className="work-empty">{g.empty}</p>}
                 <ul className="work-cards">
