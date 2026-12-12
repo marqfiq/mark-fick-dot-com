@@ -73,6 +73,9 @@
 html {
   font-size: 18px;
   scroll-behavior: smooth;
+  /* Always reserve the scrollbar's space, so content doesn't shift sideways
+     when the page grows tall enough to need one (e.g. a menu shelf opening). */
+  scrollbar-gutter: stable;
 }
 
 body {
