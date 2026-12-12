@@ -182,7 +182,7 @@ The hero is a full-viewport sheet: `max(640px, 100dvh − 64px − sheet pad)` t
 
 Below the sheet, content runs in a single 1120px column with section top padding clamp(64px, 9vw, 120px). Each section opens with a ruled neat line (a 1.5px ink rule with ticks every 96px), then a headline and italic intro. Gazetteer entries alternate text and figure in a 1fr / 1.05fr grid with 56px gutters, separated by 25%-ink hairlines. The route log is a three-column grid (150px years, 40px route line, text). The toolkit splits 1fr / 1.5fr.
 
-Responsive: at 1100px the legend drops. Upright phones and tablets (portrait, up to 1100px) switch to a taller sheet (aspect 400/360) that is a closer crop of the same desktop terrain around the photo, not separate ground; phones on their side keep the wide sheet. In these stacked layouts the title block un-floats and sits under the map behind an ink rule (under 768px the wordmark also hides and the nav centers), bottom corner coordinates hide, all two-column grids collapse to one, and the route log moves its line to a 28px left rail.
+Responsive: at 1100px the legend drops. Under 768px the sheet switches to a taller sheet (aspect 400/360) that is a closer crop of the same desktop terrain around the photo, not separate ground; a phone on its side (touch, landscape, under 500px tall) keeps the wide sheet. Everything 768px and wider, tablets included, keeps the desktop layout with the title block floating on the map. In the stacked layouts the title block un-floats and sits under the map behind an ink rule (under 768px the wordmark also hides and the nav centers), bottom corner coordinates hide, all two-column grids collapse to one, and the route log moves its line to a 28px left rail.
 
 ## Elevation & Depth
 
