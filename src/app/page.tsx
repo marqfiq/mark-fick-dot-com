@@ -1,17 +1,20 @@
 const LINKEDIN = "https://linkedin.com/in/mark-fick";
 const EMAIL = "mailto:markfick31415@gmail.com";
 const GITHUB = "https://github.com/marqfiq";
+const EXPERIENCE = "https://www.linkedin.com/in/mark-fick/details/experience/";
+
+// One color per category: its label, its card titles, its segment of the
+// stripe, and the bio links that point to it.
+const C = { products: "#8fb8e0", ai: "#9cc79a", games: "#e3b867", consulting: "#d28fab" };
 
 type Work = { label: string; href: string; image: string; note: string };
 type Group = { key: string; label: string; color: string; items: Work[] };
 
-// Each category has a color: its label, its card titles, and its segment of
-// the stripe across the top of the page.
 const WORK: Group[] = [
   {
     key: "products",
     label: "Products",
-    color: "#8fb8e0",
+    color: C.products,
     items: [
       { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Async retrospectives for engineering teams. 1,600 monthly users." },
       { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A simple, private journaling space" },
@@ -20,7 +23,7 @@ const WORK: Group[] = [
   {
     key: "ai-tools",
     label: "AI tools",
-    color: "#9cc79a",
+    color: C.ai,
     items: [
       { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", image: "/menu/agent-context-audit.webp", note: "Turns repo knowledge into context for AI agents" },
       { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", image: "/menu/ai-project-roi.webp", note: "Is this AI project worth building?" },
@@ -29,7 +32,7 @@ const WORK: Group[] = [
   {
     key: "games",
     label: "Games",
-    color: "#e3b867",
+    color: C.games,
     items: [
       { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Property trading in any theme you can imagine" },
       { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Build a railroad empire across 12 maps" },
@@ -38,7 +41,7 @@ const WORK: Group[] = [
   {
     key: "consulting",
     label: "Consulting",
-    color: "#d28fab",
+    color: C.consulting,
     items: [
       { label: "Engineering Handoff Sprint", href: "/consulting", image: "/menu/consulting.webp", note: "Two weeks to turn rough feature requests into implementation-ready work" },
     ],
@@ -48,22 +51,25 @@ const WORK: Group[] = [
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const linkClass =
-  "text-text-head underline decoration-accent-rose/60 decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent-rose focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-rose";
+  "underline decoration-1 underline-offset-[5px] transition-colors focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
-/** An inline link inside the bio: the claim is the link to its proof. */
-function L({ href, children }: { href: string; children: React.ReactNode }) {
+/**
+ * An inline link inside the bio. A link into one of the categories below
+ * takes that category's color; others stay neutral.
+ */
+function L({ href, c, children }: { href: string; c?: string; children: React.ReactNode }) {
+  const color = c ?? "var(--text-head)";
   return (
-    <a href={href} {...(/^https?:/.test(href) ? ext : {})} className={linkClass}>
+    <a
+      href={href}
+      {...(/^https?:/.test(href) ? ext : {})}
+      className={linkClass}
+      style={{ color, textDecorationColor: c ? `color-mix(in srgb, ${c} 55%, transparent)` : "var(--muted-3)", outlineColor: color }}
+    >
       {children}
     </a>
   );
 }
-
-const Arrow = () => (
-  <svg className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-  </svg>
-);
 
 const quietLink =
   "text-[0.9rem] text-text-mid underline decoration-muted-3 underline-offset-4 transition-colors hover:text-text-head focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-rose";
@@ -77,76 +83,40 @@ export default function Home() {
         ))}
       </div>
 
-      <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-20 pt-[clamp(40px,7vh,72px)]">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
-          <div className="max-w-[620px]">
-            <h1 className="m-0 font-serif text-[clamp(2.4rem,7vw,3.6rem)] font-normal leading-none tracking-[-0.03em] text-text-head">
-              Hi, I&rsquo;m <em className="text-accent-rose">Mark</em>.
-            </h1>
+      <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-16 pt-[clamp(36px,6vh,64px)]">
+        <div className="max-w-[700px]">
+          <h1 className="m-0 font-serif text-[clamp(2.1rem,5.5vw,2.8rem)] font-normal leading-none tracking-[-0.02em] text-text-head">
+            Hi, I&rsquo;m <em className="text-accent-rose">Mark</em>.
+          </h1>
 
-            <div className="mt-9 flex flex-col gap-6 font-serif text-[1.12rem] leading-[1.75] text-text-body">
-              <p>
-                I&rsquo;m a software engineer who finds friction and removes it. I built{" "}
-                <L href="https://retroflow.io">RetroFlow</L>, and a couple of{" "}
-                <L href="#ai-tools">tools for teams adopting AI</L>.
-              </p>
-              <p>
-                I&rsquo;ve been an engineer for about ten years, from financial data systems to full-stack apps. I
-                also build side projects, like <L href="https://ambryjournal.com">a journaling app</L> and{" "}
-                <L href="#games">online board games</L>.
-              </p>
-              <p>
-                If your team is losing time to thin tickets and scattered context, I run{" "}
-                <L href="/consulting">a two-week consulting sprint</L> that fixes the handoff.
-              </p>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href={LINKEDIN}
-                {...ext}
-                className="group inline-flex items-center gap-2 rounded-full bg-text-head px-5 py-2.5 text-[0.9rem] font-medium text-bg transition-colors hover:bg-muted-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-rose"
-              >
-                Connect on LinkedIn <Arrow />
-              </a>
-              <a href={EMAIL} className={quietLink}>
-                or send an email
-              </a>
-              <a href={GITHUB} {...ext} className={quietLink}>
-                GitHub
-              </a>
-            </div>
+          <div className="mt-7 flex flex-col gap-5 font-serif text-[1.08rem] leading-[1.7] text-text-body">
+            <p>
+              I&rsquo;ve been building software professionally for about a decade, and for fun for considerably
+              longer.
+            </p>
+            <p>
+              These days I&rsquo;m building <L href="https://retroflow.io" c={C.products}>RetroFlow</L>, making{" "}
+              <L href="#ai-tools" c={C.ai}>tools for engineering teams adopting AI</L>, and{" "}
+              <L href="/consulting" c={C.consulting}>helping teams improve how they build software</L>.
+            </p>
+            <p>
+              I also like making things just because I think they should exist, including{" "}
+              <L href="https://ambryjournal.com" c={C.products}>a journaling app</L>,{" "}
+              <L href="#games" c={C.games}>a few online board games</L>, and{" "}
+              <L href={GITHUB}>various experiments</L>.
+            </p>
           </div>
 
-          <aside aria-labelledby="now-title" className="self-start rounded-2xl border border-border bg-bg-alt p-6 md:mt-3">
-            <h2 id="now-title" className="m-0 text-[0.7rem] font-medium uppercase tracking-[0.16em] text-accent-rose">
-              Now
-            </h2>
-            <ul className="mt-4 flex flex-col divide-y divide-border">
-              <li className="pb-5">
-                <p className="m-0 text-[0.95rem] font-medium text-text-head">Building RetroFlow</p>
-                <p className="mt-1.5 font-serif text-[0.95rem] leading-relaxed text-muted-2">
-                  Async-first retrospectives for engineering teams, as AI moves the bottleneck to review and decisions.
-                </p>
-                <a href="https://retroflow.io" {...ext} className="group mt-3 inline-flex items-center gap-1.5 text-[0.85rem] text-text-mid hover:text-text-head">
-                  retroflow.io <Arrow />
-                </a>
-              </li>
-              <li className="pt-5">
-                <p className="m-0 text-[0.95rem] font-medium text-text-head">Booking the Engineering Handoff Sprint</p>
-                <p className="mt-1.5 font-serif text-[0.95rem] leading-relaxed text-muted-2">
-                  Two weeks to turn rough feature requests into implementation-ready engineering work.
-                </p>
-                <a href="/consulting" className="group mt-3 inline-flex items-center gap-1.5 text-[0.85rem] text-text-mid hover:text-text-head">
-                  How it works <Arrow />
-                </a>
-              </li>
-            </ul>
-          </aside>
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 p-0 text-[0.9rem]" style={{ listStyle: "none" }}>
+            <li><a href={LINKEDIN} {...ext} className={quietLink}>LinkedIn</a></li>
+            <li><a href={GITHUB} {...ext} className={quietLink}>GitHub</a></li>
+            <li><a href={EMAIL} className={quietLink}>Email</a></li>
+            <li><a href={EXPERIENCE} {...ext} className={quietLink}>Professional experience</a></li>
+          </ul>
         </div>
 
-        <section aria-labelledby="work-title" className="mt-[clamp(56px,7vh,72px)]">
-          <h2 id="work-title" className="m-0 font-serif text-[1.6rem] font-normal tracking-[-0.01em] text-text-head">
+        <section aria-labelledby="work-title" className="mt-11">
+          <h2 id="work-title" className="m-0 font-serif text-[1.35rem] font-normal tracking-[-0.01em] text-text-head">
             Things I&rsquo;ve made
           </h2>
 
@@ -172,13 +142,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <p className="work-elsewhere">
-            <span className="work-elsewhere-label">Elsewhere</span>
-            <a href={LINKEDIN} {...ext}>LinkedIn</a>
-            <a href={GITHUB} {...ext}>GitHub</a>
-            <a href={EMAIL}>Email</a>
-          </p>
         </section>
       </main>
 
