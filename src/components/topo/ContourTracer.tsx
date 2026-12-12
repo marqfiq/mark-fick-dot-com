@@ -1,67 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { makeTerrain, WIDE, TALL, INTERVAL } from "./terrain";
+import { useEffect, useRef } from "react";
+import { attachTracer } from "./tracer";
 
 /**
  * Lights up the whole contour line at the elevation under the pointer and
- * reports it in the sheet margin, like running a finger along a survey map.
+ * reports it in the sheet's readout, like running a finger along a survey map.
  */
-export default function ContourTracer({ layoutId }: { layoutId: "wide" | "tall" }) {
-  const [feet, setFeet] = useState<number | null>(null);
-  const ref = useRef<HTMLParagraphElement>(null);
+export default function ContourTracer() {
+  const ref = useRef<HTMLDivElement>(null);
+  const out = useRef<HTMLParagraphElement>(null);
+  const value = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const layout = layoutId === "wide" ? WIDE : TALL;
     const sheet = ref.current?.parentElement;
-    const svg = sheet?.querySelector("svg");
-    if (!sheet || !svg) return;
-    const { elevation } = makeTerrain(layout);
-    let lit: Element | null = null;
-
-    const light = (level: number | null) => {
-      const next = level === null ? null : svg.querySelector(`path[data-feet="${level}"]`);
-      if (next === lit) return;
-      lit?.classList.remove("is-traced");
-      next?.classList.add("is-traced");
-      lit = next;
-      setFeet(level);
-    };
-
-    const onMove = (e: PointerEvent) => {
-      // Resolve on the event itself, not a frame later, so the line lights instantly.
-      const ctm = svg.getScreenCTM();
-      if (!ctm) return;
-      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-      const u = p.x / layout.width;
-      const v = p.y / layout.height;
-      if (u < 0 || u > 1 || v < 0 || v > 1) return light(null);
-      const level = Math.round(elevation(u, v) / INTERVAL) * INTERVAL;
-      light(level >= INTERVAL ? level : null);
-    };
-    const onLeave = () => light(null);
-    svg.addEventListener("pointermove", onMove);
-    svg.addEventListener("pointerdown", onMove);
-    svg.addEventListener("pointerleave", onLeave);
-    return () => {
-      svg.removeEventListener("pointermove", onMove);
-      svg.removeEventListener("pointerdown", onMove);
-      svg.removeEventListener("pointerleave", onLeave);
-    };
-  }, [layoutId]);
+    if (!sheet) return;
+    // Update the readout directly; a React render per contour is wasted work.
+    return attachTracer(sheet, (feet) => {
+      out.current?.classList.toggle("is-active", feet !== null);
+      if (feet !== null && value.current) value.current.textContent = `${feet.toLocaleString("en-US")} ft`;
+    });
+  }, []);
 
   return (
-    <p ref={ref} className={feet === null ? "topo-readout" : "topo-readout is-active"} aria-live="off">
-      {feet === null ? (
-        <span>
+    <>
+      <div ref={ref} className="topo-trace-layer" aria-hidden="true" />
+      <p ref={out} className="topo-readout" aria-live="off">
+        <span className="topo-readout-idle">
           <span className="topo-readout-fine">Run your cursor over the map to trace a contour</span>
           <span className="topo-readout-coarse">Tap the map to trace a contour</span>
         </span>
-      ) : (
-        <span>
-          Contour <strong>{feet.toLocaleString("en-US")} ft</strong>
+        <span className="topo-readout-value">
+          Contour <strong ref={value} />
         </span>
-      )}
-    </p>
+      </p>
+    </>
   );
 }

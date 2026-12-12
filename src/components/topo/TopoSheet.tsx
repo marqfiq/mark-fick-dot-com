@@ -101,7 +101,7 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
           </text>
         </g>
       </svg>
-      <ContourTracer layoutId={layout.id} />
+      <ContourTracer />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 /* markfick.com homepage: a survey map sheet. Scoped under .topo. */
 
-body:has(.topo) {
+/* This stylesheet only ships with the homepage, so it can own the body ground. */
+body {
   background: #f3f5ee;
 }
 
@@ -138,6 +139,8 @@ body:has(.topo) {
 
 .topo-svg {
   display: block;
+  will-change: transform;
+  pointer-events: none;
   width: 100%;
   height: 100%;
   touch-action: manipulation;
@@ -186,9 +189,6 @@ body:has(.topo) {
   stroke-width: 0.9;
   stroke-linejoin: round;
   opacity: 0.8;
-  /* Leaving a contour fades it back into the map. */
-  transition: stroke 0.7s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .topo-contour--index {
@@ -197,19 +197,41 @@ body:has(.topo) {
   opacity: 0.85;
 }
 
-.topo-contour.is-traced {
-  stroke: var(--revision);
-  stroke-width: 2.6;
+/* The traced contour lives on its own layer above the map, so lighting and
+   fading it never repaints the contour field below. */
+.topo-trace-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.topo-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.topo-trace.is-lit {
   opacity: 1;
-  /* Arriving on a contour lights it at once. */
   transition: none;
 }
 
+.topo-trace path {
+  fill: none;
+  stroke: var(--revision);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+
 @media (prefers-reduced-motion: no-preference) {
   .topo-contour {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: topo-draw 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: topo-draw 2.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: calc(var(--i) * 45ms);
   }
   .topo-route {
@@ -219,7 +241,8 @@ body:has(.topo) {
 }
 
 @keyframes topo-draw {
-  to { stroke-dashoffset: 0; }
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
 }
 @keyframes topo-march {
   to { stroke-dashoffset: 0; }
@@ -485,6 +508,9 @@ a:hover > .topo-arrow {
   font-weight: 700;
 }
 .topo-readout-coarse { display: none; }
+.topo-readout-value { display: none; }
+.topo-readout.is-active .topo-readout-idle { display: none; }
+.topo-readout.is-active .topo-readout-value { display: inline; }
 @media (hover: none) {
   .topo-readout-fine { display: none; }
   .topo-readout-coarse { display: inline; }
