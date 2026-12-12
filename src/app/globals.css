@@ -124,237 +124,140 @@ body {
   }
 }
 
-/* ---------- Homepage category menu (src/components/SiteMenu.tsx) ---------- */
+/* ---------- Homepage: stripe and "Things I've made" (src/app/page.tsx) ---------- */
 
-.site-menu {
-  position: relative;
-  z-index: 10;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-/* One segment per category, in its color. While a shelf is open, the other
-   segments step back so the open category's color leads. */
-.site-menu-stripe {
+/* One segment per category, in its color. */
+.work-stripe {
   display: flex;
   height: 4px;
 }
-.site-menu-stripe span {
+.work-stripe span {
   flex: 1;
-  transition: opacity 0.3s ease;
-}
-.site-menu[data-open] .site-menu-stripe span:not([data-active]) {
-  opacity: 0.25;
 }
 
-/* Tabs: always one row, always fully visible, never scrolling or wrapping.
-   - Phones (<640px): the tabs split the full width evenly, normal case, no carets.
-   - 640–959px: a row of pills, normal case, so all five fit.
-   - 960px and up: the uppercase, letter-spaced pills. */
-.site-menu-tabs {
+/* Three categories side by side on wide screens, stacked on narrow ones. */
+.work-groups {
   display: grid;
-  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
-  gap: 4px;
-  margin: 0 -8px;
+  gap: 40px 28px;
+  margin-top: 28px;
 }
-.site-menu-tab {
-  display: inline-flex;
+@media (min-width: 760px) {
+  .work-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.work-group {
+  scroll-margin-top: 24px;
+}
+.work-group-label {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.5rem 2px;
-  font-size: min(0.72rem, 3.15vw);
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.72rem;
   font-weight: 600;
-  white-space: nowrap;
-  color: var(--text-mid);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c);
 }
-.site-menu-caret {
-  display: none;
-  width: 0.6rem;
-  height: 0.4rem;
-  transition: transform 0.25s ease;
-}
-@media (min-width: 640px) {
-  .site-menu-tabs {
-    display: flex;
-    gap: 0.5rem;
-    margin: 0;
-  }
-  .site-menu-tab {
-    padding: 0.4rem 0.85rem;
-    font-size: 0.78rem;
-  }
-  .site-menu-caret {
-    display: block;
-  }
-}
-@media (min-width: 960px) {
-  .site-menu-tab {
-    padding: 0.4rem 0.95rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-}
-.site-menu-tab:hover {
-  border-color: var(--c);
-  color: var(--text-head);
-}
-.site-menu-tab[aria-expanded="true"] {
+.work-group-label::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
   background: var(--c);
-  border-color: var(--c);
-  color: var(--bg);
 }
-.site-menu-tab:focus-visible {
-  outline: 2px solid var(--c);
-  outline-offset: 2px;
+/* A bio link to a category gives it a brief highlight on arrival. */
+.work-group:target .work-group-label {
+  animation: work-arrive 1.6s ease;
 }
-.site-menu-tab[aria-expanded="true"] .site-menu-caret {
-  transform: rotate(180deg);
+@keyframes work-arrive {
+  0%, 40% { text-shadow: 0 0 18px var(--c); }
 }
 
-/* The shelf opens by animating its row from 0fr to 1fr, so it slides to the
-   height of its cards and pushes the page down rather than covering it. */
-.site-menu-shelf {
+.work-cards {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.site-menu-shelf > div {
-  min-height: 0;
-  overflow: hidden;
-}
-.site-menu-shelf[data-active] {
-  grid-template-rows: 1fr;
-}
-
-/* One column per card, each up to 224px. When the window is narrower than the
-   row, the columns shrink to share it, so no card ever hangs off the edge. */
-.site-menu-cards {
-  display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, 224px));
   gap: 14px;
-  margin: 0 auto;
-  padding: 4px 20px 22px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
-.site-menu-cards li {
-  min-width: 0;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.site-menu-shelf[data-active] .site-menu-cards li {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(80ms + var(--i) * 45ms);
-}
 
-.site-menu-card {
+.work-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.site-menu-card:hover {
+.work-card:hover {
   border-color: var(--c);
   transform: translateY(-2px);
 }
-.site-menu-card:focus-visible {
+.work-card:focus-visible {
   outline: 2px solid var(--c);
   outline-offset: 2px;
 }
-.site-menu-card img,
-.site-menu-glyph {
+.work-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
   height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-bottom: 1px solid var(--border);
 }
-.site-menu-glyph {
-  display: grid;
-  place-items: center;
-  font-family: var(--font-serif);
-  font-size: 2.4rem;
-  font-style: italic;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, var(--surface));
-}
-.site-menu-card-body {
+.work-card-body {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 12px 14px 14px;
 }
-.site-menu-card-title {
-  font-size: 0.85rem;
+.work-card-title {
+  font-size: 0.88rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--c);
 }
-.site-menu-card-note {
+.work-card-note {
   font-family: var(--font-serif);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-style: italic;
   line-height: 1.4;
   color: var(--muted-2);
 }
 
-/* Phones: the shelf becomes a compact list, one row per item, thumbnail left,
-   so everything is visible without sideways scrolling. */
+/* Phones: one row per item, thumbnail left, so the list stays short. */
 @media (max-width: 639px) {
-  .site-menu-cards {
-    grid-template-columns: minmax(0, 1fr);
+  .work-cards {
     gap: 8px;
-    padding: 2px 20px 18px;
   }
-  .site-menu-card {
+  .work-card {
     flex-direction: row;
     align-items: center;
-    width: 100%;
     border-radius: 12px;
   }
-  .site-menu-card:hover {
-    transform: none;
-  }
-  .site-menu-card img,
-  .site-menu-glyph {
+  .work-card img {
     flex: 0 0 104px;
     width: 104px;
     align-self: stretch;
-    height: auto;
     border-bottom: 0;
     border-right: 1px solid var(--border);
-  }
-  .site-menu-card img {
     object-position: left top;
   }
-  .site-menu-glyph {
-    font-size: 1.5rem;
-  }
-  .site-menu-card-body {
+  .work-card-body {
     min-width: 0;
     padding: 10px 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-menu-shelf,
-  .site-menu-cards li,
-  .site-menu-card {
-    transition: none !important;
+  .work-card {
+    transition: none;
+  }
+  .work-group:target .work-group-label {
+    animation: none;
   }
 }
