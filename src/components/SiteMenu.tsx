@@ -67,7 +67,7 @@ export default function SiteMenu({ groups }: { groups: MenuGroup[] }) {
       </div>
 
       <div className="mx-auto max-w-[1040px] px-5 py-4">
-        <nav aria-label="Things I've made" className="flex flex-wrap gap-1.5 sm:gap-2">
+        <nav aria-label="Things I've made" className="site-menu-tabs">
           {groups.map((g) =>
             g.items ? (
               <button
@@ -77,7 +77,11 @@ export default function SiteMenu({ groups }: { groups: MenuGroup[] }) {
                 style={{ ["--c" as string]: g.color }}
                 aria-expanded={open === g.key}
                 aria-controls={`shelf-${g.key}`}
-                onClick={() => toggle(g.key)}
+                onClick={(e) => {
+                  toggle(g.key);
+                  // On phones the tab row scrolls sideways: bring a tab near the edge fully into view.
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+                }}
               >
                 {g.label}
                 <svg viewBox="0 0 10 6" className="site-menu-caret" aria-hidden="true">

@@ -147,6 +147,35 @@ body {
   opacity: 0.25;
 }
 
+/* Tabs stay on one row. Where they don't fit (phones, narrow windows) the row
+   scrolls sideways, with a fade at the right edge hinting there's more. */
+.site-menu-tabs {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* A tapped tab scrolls in clear of both fades. */
+  scroll-padding-inline: 24px 52px;
+  /* The left fade covers only the row's padding at rest, so it shows only once scrolled. */
+  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 44px), transparent);
+}
+.site-menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+.site-menu-tabs > * {
+  flex: 0 0 auto;
+}
+.site-menu-tabs > :last-child {
+  margin-right: 28px;
+}
+@media (min-width: 640px) {
+  .site-menu-tabs {
+    gap: 0.5rem;
+  }
+}
+
 .site-menu-tab {
   display: inline-flex;
   align-items: center;
@@ -289,6 +318,45 @@ body {
   font-style: italic;
   line-height: 1.4;
   color: var(--muted-2);
+}
+
+/* Phones: the shelf becomes a compact list, one row per item, thumbnail left,
+   so everything is visible without sideways scrolling. */
+@media (max-width: 639px) {
+  .site-menu-cards {
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px 20px 18px;
+    overflow: visible;
+  }
+  .site-menu-card {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    border-radius: 12px;
+  }
+  .site-menu-card:hover {
+    transform: none;
+  }
+  .site-menu-card img,
+  .site-menu-glyph {
+    flex: 0 0 104px;
+    width: 104px;
+    align-self: stretch;
+    height: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .site-menu-card img {
+    object-position: left top;
+  }
+  .site-menu-glyph {
+    font-size: 1.5rem;
+  }
+  .site-menu-card-body {
+    min-width: 0;
+    padding: 10px 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
