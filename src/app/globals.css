@@ -253,7 +253,7 @@ body {
 }
 
 /* Phones: one row per item, thumbnail left, so the list stays short. */
-@media (max-width: 639px) {
+@media (max-width: 759px) {
   .work-cards {
     gap: 8px;
   }
