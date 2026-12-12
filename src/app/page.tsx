@@ -100,17 +100,18 @@ export default function Home() {
 
           <div className="mt-7 flex flex-col gap-5 font-serif text-[1.08rem] leading-[1.7] text-text-body">
             <p>
-              I&rsquo;ve been building software professionally for about a decade, and for fun for considerably
-              longer.
+              I&rsquo;m a software engineer, and over the past decade I&rsquo;ve built everything from enterprise
+              data platforms to my own software products.
             </p>
             <p>
-              These days I&rsquo;m building <L href="https://retroflow.io" c={C.teams}>RetroFlow</L> and{" "}
-              <L href="/consulting" c={C.teams}>helping teams improve how they build software</L>.
+              These days, I&rsquo;m building <L href="https://retroflow.io" c={C.teams}>RetroFlow</L> and{" "}
+              <L href="/consulting" c={C.teams}>helping engineering teams improve how they build software</L>.
             </p>
             <p>
               I also like making things just because I think they should exist, including{" "}
-              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L> and{" "}
-              <L href="#games" c={C.games}>a few online board games</L>.
+              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L> and a few online board
+              games. I occasionally explore ideas I find interesting through writing, visualizations, and
+              interactive experiments.
             </p>
           </div>
 
