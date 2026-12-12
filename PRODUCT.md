@@ -64,3 +64,14 @@ The Engineering Handoff Sprint turns rough feature requests into implementation-
 3. Fit into the team's existing tools and people; never position it as another platform to adopt.
 4. Keep the personal site personal: `/` introduces Mark as a person and builder to buyers and hiring managers alike, and the sales argument lives on `/consulting`.
 5. Keep ventures distinct: RetroFlow and the consulting practice stay separate.
+
+## Homepage Categories
+
+The "Things I've made" section on `/` sorts Mark's work into four categories, defined by the owner (2026-12-12). Use these definitions to decide where a new item goes:
+
+- **Engineering:** things I build to help people work better, including my commercial and consulting work. (Now: Consulting, RetroFlow.)
+- **Side Projects:** things I build because I want them to exist. (Now: Ambry Journal, Patchwork.)
+- **Games:** things I build for people to play. (Now: Mega Funopoly, Chugga Chugga Choo Choo Empire, Puddle Pond.)
+- **Ideas:** things I'm thinking about, investigating or trying to explain. (Nothing published yet; the group is in `src/app/page.tsx` with `hidden: true` until there is.)
+
+The groups, their colors and their items live in `ALL_GROUPS` in `src/app/page.tsx`.

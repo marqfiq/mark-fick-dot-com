@@ -13,6 +13,7 @@ type Work = { label: string; href: string; image: string; note: string };
 // `hidden` keeps a group out of the page (and the stripe) without deleting it.
 type Group = { key: string; label: string; color: string; span: number; items: Work[]; empty?: string; hidden?: boolean };
 
+// What belongs in each group is defined in PRODUCT.md, "Homepage Categories".
 const ALL_GROUPS: Group[] = [
   {
     key: "for-teams",
