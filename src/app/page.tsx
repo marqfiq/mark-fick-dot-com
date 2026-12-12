@@ -56,6 +56,7 @@ const ALL_GROUPS: Group[] = [
 ];
 
 const WORK = ALL_GROUPS.filter((g) => !g.hidden);
+const IDEAS_SHOWN = WORK.some((g) => g.key === "ideas");
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -109,9 +110,16 @@ export default function Home() {
             </p>
             <p>
               I also like making things just because I think they should exist, including{" "}
-              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L> and a few online board
-              games. I occasionally explore ideas I find interesting through writing, visualizations, and
-              interactive experiments.
+              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L> and{" "}
+              <L href="#games" c={C.games}>a few online board games</L>. I occasionally{" "}
+              {IDEAS_SHOWN ? (
+                <L href="#ideas" c={C.ideas}>explore ideas</L>
+              ) : (
+                // Ideas is hidden, so there is nothing to jump to yet: keep the
+                // color, drop the link. It becomes a link when Ideas is shown.
+                <span style={{ color: C.ideas }}>explore ideas</span>
+              )}{" "}
+              I find interesting through writing, visualizations, and interactive experiments.
             </p>
           </div>
 
