@@ -5,45 +5,42 @@ const EXPERIENCE = "https://www.linkedin.com/in/mark-fick/details/experience/";
 
 // One color per category: its label, its card titles, its segment of the
 // stripe, and the bio links that point to it.
-const C = { products: "#8fb8e0", ai: "#9cc79a", games: "#e3b867", consulting: "#d28fab" };
+const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867" };
 
 type Work = { label: string; href: string; image: string; note: string };
-type Group = { key: string; label: string; color: string; items: Work[] };
+// `span` is how many of the four desktop columns the group takes.
+type Group = { key: string; label: string; color: string; span: number; items: Work[] };
 
 const WORK: Group[] = [
   {
-    key: "products",
-    label: "Products",
-    color: C.products,
+    key: "for-teams",
+    label: "For engineering teams",
+    color: C.teams,
+    span: 4,
     items: [
-      { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Async retrospectives for engineering teams. 1,600 monthly users." },
-      { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A simple, private journaling space" },
+      { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Better engineering retrospectives. 1,600 monthly users." },
+      { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", image: "/menu/agent-context-audit.webp", note: "Prepare codebases for AI agents" },
+      { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", image: "/menu/ai-project-roi.webp", note: "Evaluate AI investments" },
+      { label: "Consulting", href: "/consulting", image: "/menu/consulting.webp", note: "Improve engineering workflows" },
     ],
   },
   {
-    key: "ai-tools",
-    label: "AI tools",
-    color: C.ai,
+    key: "independent",
+    label: "Independent projects",
+    color: C.independent,
+    span: 2,
     items: [
-      { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", image: "/menu/agent-context-audit.webp", note: "Turns repo knowledge into context for AI agents" },
-      { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", image: "/menu/ai-project-roi.webp", note: "Is this AI project worth building?" },
+      { label: "Ambry Journal", href: "https://ambryjournal.com", image: "/menu/ambry-journal.webp", note: "A private journaling space" },
     ],
   },
   {
     key: "games",
     label: "Games",
     color: C.games,
+    span: 2,
     items: [
-      { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Property trading in any theme you can imagine" },
-      { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Build a railroad empire across 12 maps" },
-    ],
-  },
-  {
-    key: "consulting",
-    label: "Consulting",
-    color: C.consulting,
-    items: [
-      { label: "Engineering Handoff Sprint", href: "/consulting", image: "/menu/consulting.webp", note: "Two weeks to turn rough feature requests into implementation-ready work" },
+      { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Customizable property trading" },
+      { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Railroad strategy" },
     ],
   },
 ];
@@ -95,13 +92,13 @@ export default function Home() {
               longer.
             </p>
             <p>
-              These days I&rsquo;m building <L href="https://retroflow.io" c={C.products}>RetroFlow</L>, making{" "}
-              <L href="#ai-tools" c={C.ai}>tools for engineering teams adopting AI</L>, and{" "}
-              <L href="/consulting" c={C.consulting}>helping teams improve how they build software</L>.
+              These days I&rsquo;m building <L href="https://retroflow.io" c={C.teams}>RetroFlow</L>, making{" "}
+              <L href="#for-teams" c={C.teams}>tools for engineering teams adopting AI</L>, and{" "}
+              <L href="/consulting" c={C.teams}>helping teams improve how they build software</L>.
             </p>
             <p>
               I also like making things just because I think they should exist, including{" "}
-              <L href="https://ambryjournal.com" c={C.products}>a journaling app</L>,{" "}
+              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L>,{" "}
               <L href="#games" c={C.games}>a few online board games</L>, and{" "}
               <L href={GITHUB}>various experiments</L>.
             </p>
@@ -122,7 +119,7 @@ export default function Home() {
 
           <div className="work-groups">
             {WORK.map((g) => (
-              <div key={g.key} id={g.key} className="work-group" style={{ ["--c" as string]: g.color }}>
+              <div key={g.key} id={g.key} className="work-group" style={{ ["--c" as string]: g.color, ["--span" as string]: g.span }}>
                 <h3 className="work-group-label">{g.label}</h3>
                 <ul className="work-cards">
                   {g.items.map((it) => (
