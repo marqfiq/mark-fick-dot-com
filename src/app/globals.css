@@ -232,11 +232,23 @@ body {
   object-position: center top;
   border-bottom: 1px solid var(--border);
 }
+/* Every card body has room for a two-line title and a two-line note,
+   and nothing longer, so all tiles are the same height. */
 .work-card-body {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  box-sizing: border-box;
+  height: 5.6rem;
   padding: 9px 12px 11px;
+  overflow: hidden;
+}
+.work-card-title,
+.work-card-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .work-card-title {
   font-size: 0.82rem;
@@ -250,6 +262,16 @@ body {
   font-style: italic;
   line-height: 1.4;
   color: var(--muted-2);
+}
+
+/* Narrow desktop columns: notes may need a third line. */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .work-card-body {
+    height: 6.75rem;
+  }
+  .work-card-note {
+    -webkit-line-clamp: 3;
+  }
 }
 
 /* Phones: one row per item, thumbnail left, so the list stays short. */
@@ -271,7 +293,9 @@ body {
     object-position: left top;
   }
   .work-card-body {
+    flex: 1;
     min-width: 0;
+    justify-content: center;
     padding: 10px 12px;
   }
 }

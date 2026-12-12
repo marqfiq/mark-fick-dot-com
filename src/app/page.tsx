@@ -10,9 +10,10 @@ const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867", ideas: "
 type Work = { label: string; href: string; image: string; note: string };
 // `span` is how many of the four desktop columns the group takes.
 // `empty` is shown in place of cards while a group has none.
-type Group = { key: string; label: string; color: string; span: number; items: Work[]; empty?: string };
+// `hidden` keeps a group out of the page (and the stripe) without deleting it.
+type Group = { key: string; label: string; color: string; span: number; items: Work[]; empty?: string; hidden?: boolean };
 
-const WORK: Group[] = [
+const ALL_GROUPS: Group[] = [
   {
     key: "for-teams",
     label: "For engineering teams",
@@ -51,8 +52,13 @@ const WORK: Group[] = [
     span: 1,
     items: [],
     empty: "Nothing published yet.",
+    // Hidden until the first piece of writing is published. To bring it
+    // back, add the piece to `items` and delete this line.
+    hidden: true,
   },
 ];
+
+const WORK = ALL_GROUPS.filter((g) => !g.hidden);
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -101,15 +107,13 @@ export default function Home() {
               longer.
             </p>
             <p>
-              These days I&rsquo;m building <L href="https://retroflow.io" c={C.teams}>RetroFlow</L>, making{" "}
-              <L href="#for-teams" c={C.teams}>tools for engineering teams adopting AI</L>, and{" "}
+              These days I&rsquo;m building <L href="https://retroflow.io" c={C.teams}>RetroFlow</L> and{" "}
               <L href="/consulting" c={C.teams}>helping teams improve how they build software</L>.
             </p>
             <p>
               I also like making things just because I think they should exist, including{" "}
-              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L>,{" "}
-              <L href="#games" c={C.games}>a few online board games</L>, and{" "}
-              <L href={GITHUB}>various experiments</L>.
+              <L href="https://ambryjournal.com" c={C.independent}>a journaling app</L> and{" "}
+              <L href="#games" c={C.games}>a few online board games</L>.
             </p>
           </div>
 
