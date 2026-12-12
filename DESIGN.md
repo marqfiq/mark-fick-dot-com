@@ -127,7 +127,7 @@ Map conventions are the vocabulary, and each color carries the meaning it carrie
 A printed survey palette: a near-white paper with a green cast, black ink, and a set of map inks that each keep one cartographic job.
 
 ### Primary
-- **Survey Red** (`survey`): the career route, waypoints, the nav hover underline, the route-log line and markers, the focus ring, and the single primary action ("Connect on LinkedIn"). White text on it.
+- **Survey Red** (`survey`): the trail of builds, waypoints, the nav hover underline, the route-log line and markers, the focus ring, and the single primary action ("Connect on LinkedIn"). White text on it.
 - **Survey Red Deep** (`survey-deep`): hover state of the primary button, and the tint of its soft colored shadow.
 
 ### Secondary
@@ -234,13 +234,13 @@ A 1.5px ink rule with graticule ticks every 96px opens every section below the s
 The current project sits on a woodland-green field with a 1.5px ink border, faint brown contour rings (repeating radial gradient), and a filled summit triangle beside its title.
 
 ### Route log
-An ordered list with one entry per waypoint plotted on the hero map, so the map is its index. A dashed 2.5px survey-red line joins 14px red waypoint dots ringed in paper; the first (current) stop is an ink benchmark triangle. Each entry is lettered the way the map labels its waypoints: organization in Archivo 700 at wdth 112 (1.5rem) followed by its years in tabular Archivo 500, faded ink. Roles sit below in Archivo 600, detail in faded ink. Several roles at one organization share one waypoint.
+An ordered list of where Mark has worked, drawn in the map's route language. (The hero map's waypoints are builds, not employers; employers live only here.) A dashed 2.5px survey-red line joins 14px red waypoint dots ringed in paper; the first (current) stop is an ink benchmark triangle. Each entry is lettered the way the map labels its waypoints: organization in Archivo 700 at wdth 112 (1.5rem) followed by its years in tabular Archivo 500, faded ink. Roles sit below in Archivo 600, detail in faded ink. Several roles at one organization share one waypoint.
 
 ### Map inset
 A framed box (1.5px ink plus inner neat line) on lake tint mixed 45% into paper. Used for content that is related but separate, as a map inset is.
 
 ### Topo sheet (signature)
-The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9px contour lines and 1.8px index contours, a paper-cased dashed red route with labelled waypoints, and the portrait on a paper mat at the benchmark where the route ends. On load each contour draws in (2.2s expo-out, staggered 45ms) and the route marches in; both are skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in the next trace-spectrum color, at the line's own weight (color changes, never thickness), and reports the elevation in the readout.
+The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9px contour lines and 1.8px index contours, a paper-cased dashed red trail through four builds (RetroFlow, Agent Context Audit, AI Project ROI, Ambry Journal), each waypoint a link to its write-up with a short factual descriptor, and the portrait on a paper mat at the benchmark where the route ends. On load each contour draws in (2.2s expo-out, staggered 45ms) and the route marches in; both are skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in the next trace-spectrum color, at the line's own weight (color changes, never thickness), and reports the elevation in the readout.
 
 ## Do's and Don'ts
 

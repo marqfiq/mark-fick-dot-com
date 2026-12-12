@@ -151,11 +151,11 @@ export default function Home() {
               <ul>
                 <li>
                   <svg viewBox="0 0 36 10" aria-hidden="true"><path className="lg-route" d="M1 5h34" /></svg>
-                  Career route, 2016 to now
+                  Trail of things I&rsquo;ve built
                 </li>
                 <li>
                   <svg viewBox="0 0 36 10" aria-hidden="true"><circle className="lg-waypoint" cx="18" cy="5" r="4" /></svg>
-                  Waypoint: where I worked
+                  Waypoint: something I built
                 </li>
                 <li>
                   <svg viewBox="0 0 36 14" aria-hidden="true"><path className="lg-bm" d="M18 1l7 12H11Z" /></svg>
@@ -177,7 +177,7 @@ export default function Home() {
             Products I&rsquo;ve shipped, and what each one is for.
           </p>
 
-          <article className="topo-summit">
+          <article id="retroflow" className="topo-summit">
             <div className="topo-summit-head">
               <Summit />
               <div>
@@ -203,7 +203,7 @@ export default function Home() {
           </article>
 
           <div className="topo-gazetteer">
-            <article className="topo-entry topo-entry--split">
+            <article id="ambry-journal" className="topo-entry topo-entry--split">
               <div>
                 <h3 className="topo-h3">Ambry Journal</h3>
                 <a className="topo-url" href="https://ambryjournal.com" target="_blank" rel="noopener noreferrer">ambryjournal.com</a>
@@ -214,7 +214,7 @@ export default function Home() {
               </p>
             </article>
 
-            <article className="topo-entry topo-entry--figure">
+            <article id="agent-context-audit" className="topo-entry topo-entry--figure">
               <div>
                 <h3 className="topo-h3">Agent Context Audit</h3>
                 <a className="topo-url" href="https://retroflow.io/ai-context-audit" target="_blank" rel="noopener noreferrer">retroflow.io/ai-context-audit</a>
@@ -229,7 +229,7 @@ export default function Home() {
               </a>
             </article>
 
-            <article className="topo-entry topo-entry--figure topo-entry--flip">
+            <article id="ai-project-roi" className="topo-entry topo-entry--figure topo-entry--flip">
               <div>
                 <h3 className="topo-h3">AI Project ROI</h3>
                 <a className="topo-url" href="https://retroflow.io/ai-project-roi" target="_blank" rel="noopener noreferrer">retroflow.io/ai-project-roi</a>

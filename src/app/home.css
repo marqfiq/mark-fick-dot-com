@@ -266,6 +266,29 @@ body {
   stroke-linecap: round;
 }
 
+/* Waypoints link to their write-ups; the sheet itself ignores the pointer. */
+.topo-waypoint {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.topo-waypoint:hover .topo-waypoint-name,
+.topo-waypoint:focus-visible .topo-waypoint-name {
+  fill: var(--survey-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+.topo-waypoint:focus-visible {
+  outline: 2px solid var(--water-ink);
+  outline-offset: 3px;
+}
+
+#retroflow,
+#ambry-journal,
+#agent-context-audit,
+#ai-project-roi {
+  scroll-margin-top: 32px;
+}
+
 .topo-waypoint circle {
   fill: var(--survey);
   stroke: var(--paper);

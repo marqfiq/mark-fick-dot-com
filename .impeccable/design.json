@@ -83,7 +83,7 @@
       "name": "Map Legend",
       "kind": "custom",
       "description": "Legend box with wide-caps title and drawn map symbols.",
-      "html": "<aside class=\"ds-legend\"><p class=\"ds-legend-title\">Legend</p><ul><li><svg viewBox=\"0 0 36 10\"><path d=\"M1 5h34\" stroke=\"#c3352a\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" fill=\"none\"/></svg>Career route</li><li><svg viewBox=\"0 0 36 10\"><circle cx=\"18\" cy=\"5\" r=\"4\" fill=\"#c3352a\"/></svg>Waypoint</li><li><svg viewBox=\"0 0 36 14\"><path d=\"M18 1l7 12H11Z\" fill=\"#1b1e19\"/></svg>Benchmark</li></ul></aside>",
+      "html": "<aside class=\"ds-legend\"><p class=\"ds-legend-title\">Legend</p><ul><li><svg viewBox=\"0 0 36 10\"><path d=\"M1 5h34\" stroke=\"#c3352a\" stroke-width=\"2.6\" stroke-dasharray=\"7 4\" fill=\"none\"/></svg>Trail of things I've built</li><li><svg viewBox=\"0 0 36 10\"><circle cx=\"18\" cy=\"5\" r=\"4\" fill=\"#c3352a\"/></svg>Waypoint</li><li><svg viewBox=\"0 0 36 14\"><path d=\"M18 1l7 12H11Z\" fill=\"#1b1e19\"/></svg>Benchmark</li></ul></aside>",
       "css": ".ds-legend { width: 250px; padding: 14px 18px 16px; background: #f3f5ee; color: #1b1e19; border: 1px solid #1b1e19; font-family: Archivo, system-ui, sans-serif; font-size: 13px; } .ds-legend-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; letter-spacing: 0.08em; } .ds-legend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ds-legend li { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 12px; line-height: 1.3; } .ds-legend svg { width: 36px; height: 14px; overflow: visible; }"
     },
     {

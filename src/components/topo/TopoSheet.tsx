@@ -33,7 +33,7 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
         role="img"
-        aria-label="A topographic map with Mark Fick's photo pinned at a benchmark, and his career route from Nationwide in 2016 through Lettuce Innovate and Bowhead to RetroFlow in 2025, ending at the benchmark."
+        aria-label="A topographic map with Mark Fick's photo pinned at a benchmark, and a trail through four things he has built: Ambry Journal, AI Project ROI, Agent Context Audit and RetroFlow, ending at the benchmark."
       >
         <defs>
           <clipPath id={`photo-${layout.id}`}>
@@ -62,7 +62,7 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
           const x = px(r.u), y = py(r.v);
           const dx = r.anchor === "end" ? -12 : 12;
           return (
-            <g key={r.label} className="topo-waypoint">
+            <a key={r.label} href={r.href} className="topo-waypoint">
               <circle cx={x} cy={y} r={wide ? 6 : 5} />
               <text x={x + dx} y={y + (r.dy ?? 0) - 2} textAnchor={r.anchor} fontSize={fs + 1} className="topo-waypoint-name">
                 {r.label}
@@ -70,7 +70,7 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
               <text x={x + dx} y={y + (r.dy ?? 0) + fs + 1} textAnchor={r.anchor} fontSize={fs - 1} className="topo-waypoint-year">
                 {r.sub}
               </text>
-            </g>
+            </a>
           );
         })}
 

@@ -12,7 +12,8 @@ export type SheetLayout = {
   seed: number;
   summit: Feature & { size: number };
   lake: Feature & { rx: number; ry: number };
-  route: (Feature & { label: string; sub: string; anchor: "start" | "end"; dy?: number })[];
+  /** Waypoints are things built; each links to its write-up below the map. */
+  route: (Feature & { label: string; sub: string; href: string; anchor: "start" | "end"; dy?: number })[];
 };
 
 export const FEET_MAX = 3000;
@@ -113,10 +114,10 @@ export const WIDE: SheetLayout = {
   summit: { u: 0.635, v: 0.27, size: 212 },
   lake: { u: 0.57, v: 0.86, rx: 0.07, ry: 0.07 },
   route: [
-    { u: 0.9, v: 0.9, label: "Nationwide", sub: "2016", anchor: "end", dy: -14 },
-    { u: 0.74, v: 0.76, label: "Lettuce Innovate", sub: "2020", anchor: "end" },
-    { u: 0.87, v: 0.6, label: "Bowhead", sub: "2022", anchor: "start" },
-    { u: 0.79, v: 0.46, label: "RetroFlow", sub: "2025", anchor: "start" },
+    { u: 0.9, v: 0.9, label: "Ambry Journal", sub: "Journaling app", href: "#ambry-journal", anchor: "end", dy: -14 },
+    { u: 0.74, v: 0.76, label: "AI Project ROI", sub: "Feasibility calculator", href: "#ai-project-roi", anchor: "end" },
+    { u: 0.78, v: 0.61, label: "Agent Context Audit", sub: "Context for AI agents", href: "#agent-context-audit", anchor: "start" },
+    { u: 0.79, v: 0.46, label: "RetroFlow", sub: "1,600 monthly users", href: "#retroflow", anchor: "start" },
   ],
 };
 
@@ -130,9 +131,9 @@ export const TALL: SheetLayout = {
   summit: { u: 0.3, v: 0.3, size: 132 },
   lake: { u: 0.16, v: 0.8, rx: 0.12, ry: 0.08 },
   route: [
-    { u: 0.92, v: 0.93, label: "Nationwide", sub: "2016", anchor: "end", dy: -12 },
-    { u: 0.58, v: 0.84, label: "Lettuce Innovate", sub: "2020", anchor: "end" },
-    { u: 0.88, v: 0.71, label: "Bowhead", sub: "2022", anchor: "end" },
-    { u: 0.64, v: 0.6, label: "RetroFlow", sub: "2025", anchor: "start" },
+    { u: 0.92, v: 0.93, label: "Ambry Journal", sub: "Journaling app", href: "#ambry-journal", anchor: "end", dy: -12 },
+    { u: 0.58, v: 0.84, label: "AI Project ROI", sub: "Feasibility calculator", href: "#ai-project-roi", anchor: "end" },
+    { u: 0.88, v: 0.71, label: "Agent Context Audit", sub: "Context for AI agents", href: "#agent-context-audit", anchor: "end" },
+    { u: 0.64, v: 0.6, label: "RetroFlow", sub: "1,600 monthly users", href: "#retroflow", anchor: "start" },
   ],
 };
