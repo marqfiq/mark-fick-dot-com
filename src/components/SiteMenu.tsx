@@ -111,7 +111,7 @@ export default function SiteMenu({ groups }: { groups: MenuGroup[] }) {
               style={{ ["--c" as string]: g.color }}
             >
               <div>
-                <ul className="site-menu-cards mx-auto max-w-[1040px]">
+                <ul className="site-menu-cards mx-auto max-w-[1040px]" style={{ ["--n" as string]: g.items!.length }}>
                   {g.items!.map((it, i) => (
                     <li key={it.label} style={{ ["--i" as string]: i }}>
                       <a

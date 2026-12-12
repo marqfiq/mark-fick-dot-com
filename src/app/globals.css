@@ -236,22 +236,18 @@ body {
   grid-template-rows: 1fr;
 }
 
+/* One column per card, each up to 224px. When the window is narrower than the
+   row, the columns shrink to share it, so no card ever hangs off the edge. */
 .site-menu-cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 224px));
   gap: 14px;
   margin: 0 auto;
   padding: 4px 20px 22px;
   list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.site-menu-cards::-webkit-scrollbar {
-  display: none;
 }
 .site-menu-cards li {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
+  min-width: 0;
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -266,7 +262,6 @@ body {
 .site-menu-card {
   display: flex;
   flex-direction: column;
-  width: 224px;
   height: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -324,10 +319,9 @@ body {
    so everything is visible without sideways scrolling. */
 @media (max-width: 639px) {
   .site-menu-cards {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding: 2px 20px 18px;
-    overflow: visible;
   }
   .site-menu-card {
     flex-direction: row;
