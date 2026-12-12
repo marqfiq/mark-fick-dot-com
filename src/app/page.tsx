@@ -150,14 +150,6 @@ export default function Home() {
               <h2 className="topo-legend-title">Legend</h2>
               <ul>
                 <li>
-                  <svg viewBox="0 0 36 10" aria-hidden="true"><path className="lg-route" d="M1 5h34" /></svg>
-                  Trail of things I&rsquo;ve built
-                </li>
-                <li>
-                  <svg viewBox="0 0 36 10" aria-hidden="true"><circle className="lg-waypoint" cx="18" cy="5" r="4" /></svg>
-                  Waypoint: something I built
-                </li>
-                <li>
                   <svg viewBox="0 0 36 14" aria-hidden="true"><path className="lg-bm" d="M18 1l7 12H11Z" /></svg>
                   Benchmark: me, today
                 </li>

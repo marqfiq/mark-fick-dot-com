@@ -111,9 +111,9 @@ Scope: this system covers the homepage (`/`) only, scoped under the `.topo` root
 
 **Creative North Star: "The Survey Quad"**
 
-The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and a magenta elevation readout. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.
+The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a portrait pinned at an ink benchmark, and a magenta elevation readout. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.
 
-Map conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is elevation; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.
+Map conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is elevation; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, and the contour at the cursor's elevation lights up across the sheet.
 
 **Key Characteristics:**
 - Cool map-paper ground with ink neat lines; square corners everywhere except a 2px hairline on the action button and focus ring.
@@ -127,7 +127,7 @@ Map conventions are the vocabulary, and each color carries the meaning it carrie
 A printed survey palette: a near-white paper with a green cast, black ink, and a set of map inks that each keep one cartographic job.
 
 ### Primary
-- **Survey Red** (`survey`): the trail of builds, waypoints, the nav hover underline, the route-log line and markers, the focus ring, and the single primary action ("Connect on LinkedIn"). White text on it.
+- **Survey Red** (`survey`): the nav hover underline, the route-log line and markers, the focus ring, and the single primary action ("Connect on LinkedIn"). White text on it.
 - **Survey Red Deep** (`survey-deep`): hover state of the primary button, and the tint of its soft colored shadow.
 
 ### Secondary
@@ -182,7 +182,7 @@ The hero is a full-viewport sheet: `max(640px, 100dvh − 64px − sheet pad)` t
 
 Below the sheet, content runs in a single 1120px column with section top padding clamp(64px, 9vw, 120px). Each section opens with a ruled neat line (a 1.5px ink rule with ticks every 96px), then a headline and italic intro. Gazetteer entries alternate text and figure in a 1fr / 1.05fr grid with 56px gutters, separated by 25%-ink hairlines. The route log is a three-column grid (150px years, 40px route line, text). The toolkit splits 1fr / 1.5fr.
 
-Responsive: at 1100px the legend drops. Under 768px the sheet switches to a taller generated layout (aspect 400/360), the title block un-floats and sits under the map behind an ink rule, the wordmark hides and the nav centers, bottom corner coordinates hide, all two-column grids collapse to one, and the route log moves its line to a 28px left rail.
+Responsive: at 1100px the legend drops. Upright phones and tablets (portrait, up to 1100px) switch to a taller sheet (aspect 400/360) that is a closer crop of the same desktop terrain around the photo, not separate ground; phones on their side keep the wide sheet. In these stacked layouts the title block un-floats and sits under the map behind an ink rule (under 768px the wordmark also hides and the nav centers), bottom corner coordinates hide, all two-column grids collapse to one, and the route log moves its line to a 28px left rail.
 
 ## Elevation & Depth
 
@@ -200,7 +200,7 @@ Depth is mostly printed: panels separate from the map by paper ground and ink bo
 
 ## Shapes
 
-Square. Panels, frames, figures and rules have 0 radius and 1–1.5px ink borders. The only rounding is a 2px hairline on the primary button and the focus ring, and the circles of waypoints. Map symbols carry the form language: a filled ink triangle for the benchmark and summit, red dots ringed in paper for waypoints, a dashed red line for the route. Map labels sit on a 4px paper halo (stroke painted under the fill) so they read over linework.
+Square. Panels, frames, figures and rules have 0 radius and 1–1.5px ink borders. The only rounding is a 2px hairline on the primary button and the focus ring, and the route-log dots. Map symbols carry the form language: a filled ink triangle for the benchmark and summit, red dots ringed in paper and a dashed red line in the route log. Map labels sit on a 4px paper halo (stroke painted under the fill) so they read over linework.
 
 ## Components
 
@@ -234,13 +234,13 @@ A 1.5px ink rule with graticule ticks every 96px opens every section below the s
 The current project sits on a woodland-green field with a 1.5px ink border, faint brown contour rings (repeating radial gradient), and a filled summit triangle beside its title.
 
 ### Route log
-An ordered list of where Mark has worked, drawn in the map's route language. (The hero map's waypoints are builds, not employers; employers live only here.) A dashed 2.5px survey-red line joins 14px red waypoint dots ringed in paper; the first (current) stop is an ink benchmark triangle. Each entry is lettered the way the map labels its waypoints: organization in Archivo 700 at wdth 112 (1.5rem) followed by its years in tabular Archivo 500, faded ink. Roles sit below in Archivo 600, detail in faded ink. Several roles at one organization share one waypoint.
+An ordered list of where Mark has worked, drawn in the map's route language. The hero map carries no route; this is the only place the route language appears. A dashed 2.5px survey-red line joins 14px red waypoint dots ringed in paper; the first (current) stop is an ink benchmark triangle. Each entry is lettered the way the map labels its waypoints: organization in Archivo 700 at wdth 112 (1.5rem) followed by its years in tabular Archivo 500, faded ink. Roles sit below in Archivo 600, detail in faded ink. Several roles at one organization share one waypoint.
 
 ### Map inset
 A framed box (1.5px ink plus inner neat line) on lake tint mixed 45% into paper. Used for content that is related but separate, as a map inset is.
 
 ### Topo sheet (signature)
-The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9px contour lines and 1.8px index contours, a paper-cased dashed red trail through four builds (RetroFlow, Agent Context Audit, AI Project ROI, Ambry Journal), each waypoint a link to its write-up with a short factual descriptor, and the portrait on a paper mat at the benchmark where the route ends. On load each contour draws in (2.2s expo-out, staggered 45ms) and the route marches in; both are skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in the next trace-spectrum color, at the line's own weight (color changes, never thickness), and reports the elevation in the readout.
+The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9px contour lines and 1.8px index contours, and the portrait on a paper mat with the "BM Today / You are here" benchmark at its corner. No route or waypoints: the map is atmosphere and the title block makes the point. On load each contour draws in (2.2s expo-out, staggered 45ms), skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in the next trace-spectrum color, at the line's own weight (color changes, never thickness), and reports the elevation in the readout.
 
 ## Do's and Don'ts
 
@@ -250,7 +250,7 @@ The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9
 - **Do** frame grouped content with ink borders and double neat lines rather than cards with radius.
 - **Do** set labels, data and controls in Archivo, names and prose in Spectral, and water names in spaced Spectral italic.
 - **Do** halo map labels in paper (4px stroke under fill) so they read over linework.
-- **Do** honor reduced motion: contours and route appear drawn, with no animation.
+- **Do** honor reduced motion: contours appear drawn, with no animation.
 
 ### Don't:
 - **Don't** fill more than one control per view with survey red.

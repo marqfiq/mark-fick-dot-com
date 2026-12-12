@@ -235,65 +235,13 @@ body {
     animation: topo-draw 2.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     animation-delay: calc(var(--i) * 45ms);
   }
-  .topo-route {
-    stroke-dashoffset: 400;
-    animation: topo-march 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-  }
 }
 
 @keyframes topo-draw {
   from { stroke-dasharray: 1; stroke-dashoffset: 1; }
   to { stroke-dasharray: 1; stroke-dashoffset: 0; }
 }
-@keyframes topo-march {
-  to { stroke-dashoffset: 0; }
-}
 
-
-.topo-route-casing {
-  fill: none;
-  stroke: var(--paper);
-  stroke-width: 7;
-  stroke-linecap: round;
-  opacity: 0.9;
-}
-
-.topo-route {
-  fill: none;
-  stroke: var(--survey);
-  stroke-width: 2.6;
-  stroke-dasharray: 10 6;
-  stroke-linecap: round;
-}
-
-/* Waypoints link to their write-ups; the sheet itself ignores the pointer. */
-.topo-waypoint {
-  pointer-events: auto;
-  cursor: pointer;
-}
-.topo-waypoint:hover .topo-waypoint-name,
-.topo-waypoint:focus-visible .topo-waypoint-name {
-  fill: var(--survey-deep);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-}
-.topo-waypoint:focus-visible {
-  outline: 2px solid var(--water-ink);
-  outline-offset: 3px;
-}
-
-#retroflow,
-#ambry-journal,
-#agent-context-audit,
-#ai-project-roi {
-  scroll-margin-top: 32px;
-}
-
-.topo-waypoint circle {
-  fill: var(--survey);
-  stroke: var(--paper);
-  stroke-width: 2.5;
-}
 
 .topo-waypoint-name,
 .topo-waypoint-year {
@@ -488,8 +436,6 @@ a:hover > .topo-arrow {
   height: 14px;
   overflow: visible;
 }
-.lg-route { stroke: var(--survey); stroke-width: 2.6; stroke-dasharray: 7 4; fill: none; }
-.lg-waypoint { fill: var(--survey); }
 .lg-bm { fill: var(--ink); }
 .lg-index { stroke: var(--contour-index); stroke-width: 1.5; fill: none; }
 

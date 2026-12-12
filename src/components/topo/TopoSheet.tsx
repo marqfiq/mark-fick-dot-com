@@ -5,24 +5,14 @@ import ContourTracer from "./ContourTracer";
 /** One map sheet, rendered at build time. The client tracer layers on top. */
 export default function TopoSheet({ layout, className = "" }: { layout: SheetLayout; className?: string }) {
   const { levels, waterD, shoreD, woodD } = buildSheet(layout);
-  const { width: W, height: H, summit, route } = layout;
+  const { width: W, height: H, summit } = layout;
   const px = (u: number) => +(u * W).toFixed(1);
   const py = (v: number) => +(v * H).toFixed(1);
   const s = summit.size;
   const sx = px(summit.u) - s / 2;
   const sy = py(summit.v) - s / 2;
-  // The benchmark is pinned to the photo's corner; the route ends on it.
+  // The benchmark is pinned to the photo's corner.
   const end = { x: sx + s + 2, y: sy + s + 2 };
-  const pts = [...route.map((r) => ({ x: px(r.u), y: py(r.v) })), end];
-  const routeD = pts
-    .map((p, i) => {
-      if (i === 0) return `M${p.x} ${p.y}`;
-      const prev = pts[i - 1];
-      const mx = (prev.x + p.x) / 2 + (i % 2 ? 24 : -24);
-      const my = (prev.y + p.y) / 2 + (i % 2 ? -10 : 12);
-      return `Q${mx.toFixed(1)} ${my.toFixed(1)} ${p.x} ${p.y}`;
-    })
-    .join("");
   const wide = layout.id === "wide";
   const fs = wide ? 13 : 12;
 
@@ -33,7 +23,7 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="xMidYMid slice"
         role="img"
-        aria-label="A topographic map with Mark Fick's photo pinned at a benchmark, and a trail through four things he has built: Ambry Journal, AI Project ROI, Agent Context Audit and RetroFlow, ending at the benchmark."
+        aria-label="A topographic map with Mark Fick's photo pinned at a benchmark."
       >
         <defs>
           <clipPath id={`photo-${layout.id}`}>
@@ -55,24 +45,6 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
             />
           ))}
         </g>
-
-        <path className="topo-route-casing" d={routeD} />
-        <path className="topo-route" d={routeD} />
-        {route.map((r) => {
-          const x = px(r.u), y = py(r.v);
-          const dx = r.anchor === "end" ? -12 : 12;
-          return (
-            <a key={r.label} href={r.href} className="topo-waypoint">
-              <circle cx={x} cy={y} r={wide ? 6 : 5} />
-              <text x={x + dx} y={y + (r.dy ?? 0) - 2} textAnchor={r.anchor} fontSize={fs + 1} className="topo-waypoint-name">
-                {r.label}
-              </text>
-              <text x={x + dx} y={y + (r.dy ?? 0) + fs + 1} textAnchor={r.anchor} fontSize={fs - 1} className="topo-waypoint-year">
-                {r.sub}
-              </text>
-            </a>
-          );
-        })}
 
 
         <rect x={sx - 6} y={sy - 6} width={s + 12} height={s + 12} className="topo-photo-mat" />
