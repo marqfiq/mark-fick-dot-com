@@ -18,7 +18,6 @@ export default function ContourTracer({ layoutId }: { layoutId: "wide" | "tall" 
     if (!sheet || !svg) return;
     const { elevation } = makeTerrain(layout);
     let lit: Element | null = null;
-    let frame = 0;
 
     const light = (level: number | null) => {
       const next = level === null ? null : svg.querySelector(`path[data-feet="${level}"]`);
@@ -30,27 +29,21 @@ export default function ContourTracer({ layoutId }: { layoutId: "wide" | "tall" 
     };
 
     const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const ctm = svg.getScreenCTM();
-        if (!ctm) return;
-        const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-        const u = p.x / layout.width;
-        const v = p.y / layout.height;
-        if (u < 0 || u > 1 || v < 0 || v > 1) return light(null);
-        const level = Math.round(elevation(u, v) / INTERVAL) * INTERVAL;
-        light(level >= INTERVAL ? level : null);
-      });
+      // Resolve on the event itself, not a frame later, so the line lights instantly.
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+      const u = p.x / layout.width;
+      const v = p.y / layout.height;
+      if (u < 0 || u > 1 || v < 0 || v > 1) return light(null);
+      const level = Math.round(elevation(u, v) / INTERVAL) * INTERVAL;
+      light(level >= INTERVAL ? level : null);
     };
-    const onLeave = () => {
-      cancelAnimationFrame(frame);
-      light(null);
-    };
+    const onLeave = () => light(null);
     svg.addEventListener("pointermove", onMove);
     svg.addEventListener("pointerdown", onMove);
     svg.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelAnimationFrame(frame);
       svg.removeEventListener("pointermove", onMove);
       svg.removeEventListener("pointerdown", onMove);
       svg.removeEventListener("pointerleave", onLeave);
