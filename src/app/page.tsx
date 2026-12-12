@@ -9,7 +9,8 @@ const C = { teams: "#8fb8e0", independent: "#9cc79a", games: "#e3b867", ideas: "
 
 type Work = { label: string; href: string; image: string; note: string };
 // `empty` is shown in place of cards while a group has none.
-// `hidden` keeps a group out of the page (and the stripe) without deleting it.
+// `hidden` keeps a group's cards off the page without deleting it; its color
+// stays in the stripe across the top.
 type Group = { key: string; label: string; color: string; items: Work[]; empty?: string; hidden?: boolean };
 
 // What belongs in each group is defined in PRODUCT.md, "Homepage Categories".
@@ -86,7 +87,7 @@ export default function Home() {
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <div className="work-stripe" aria-hidden="true">
-        {WORK.map(({ color: c }) => (
+        {ALL_GROUPS.map(({ color: c }) => (
           <span key={c} style={{ background: c }} />
         ))}
       </div>
