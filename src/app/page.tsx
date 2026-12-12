@@ -17,12 +17,10 @@ const WORK: Group[] = [
     key: "for-teams",
     label: "For engineering teams",
     color: C.teams,
-    span: 4,
+    span: 2,
     items: [
-      { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Better engineering retrospectives. 1,600 monthly users." },
-      { label: "Agent Context Audit", href: "https://retroflow.io/ai-context-audit", image: "/menu/agent-context-audit.webp", note: "Prepare codebases for AI agents" },
-      { label: "AI Project ROI", href: "https://retroflow.io/ai-project-roi", image: "/menu/ai-project-roi.webp", note: "Evaluate AI investments" },
       { label: "Consulting", href: "/consulting", image: "/menu/consulting.webp", note: "Improve engineering workflows" },
+      { label: "RetroFlow", href: "https://retroflow.io", image: "/menu/retroflow.webp", note: "Better engineering retrospectives. 1,600 monthly users." },
     ],
   },
   {
@@ -36,23 +34,23 @@ const WORK: Group[] = [
     ],
   },
   {
-    key: "ideas",
-    label: "Ideas",
-    color: C.ideas,
-    span: 2,
-    items: [],
-    empty: "Nothing published yet.",
-  },
-  {
     key: "games",
     label: "Games",
     color: C.games,
-    span: 4,
+    span: 3,
     items: [
       { label: "Mega Funopoly", href: "https://megafunopoly.web.app", image: "/menu/mega-funopoly.webp", note: "Customizable property trading" },
       { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Railroad strategy" },
       { label: "Puddle Pond", href: "https://puddle-pond.web.app/new", image: "/menu/puddle-pond.webp", note: "Pick an axolotl friend" },
     ],
+  },
+  {
+    key: "ideas",
+    label: "Ideas",
+    color: C.ideas,
+    span: 1,
+    items: [],
+    empty: "Nothing published yet.",
   },
 ];
 
