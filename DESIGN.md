@@ -135,7 +135,8 @@ A printed survey palette: a near-white paper with a green cast, black ink, and a
 - **Lake Tint** (`water`): lake fills, and mixed 45% into paper as the consulting inset ground.
 
 ### Tertiary
-- **Revision Magenta** (`revision`): "Revised" dates, the traced-contour highlight, and the elevation value in the readout. Never a fill, never a button.
+- **Revision Magenta** (`revision`): "Revised" dates and the elevation value in the readout. Never a fill, never a button.
+- **Trace spectrum** (`TRACE_COLORS` in `src/components/topo/tracer.ts`): the one deliberate exception to the map key. Each contour the cursor reaches lights in the next color of a cycling rainbow (red, orange, yellow, green, teal, blue, indigo, violet) and keeps that color while it fades over 1.6s. Used only for the contour trace.
 - **Woodland Green** (`wood`): vegetation tint fields on the map and the ground of the current-summit (RetroFlow) panel.
 - **Woodland Deep** (`wood-deep`): text selection.
 

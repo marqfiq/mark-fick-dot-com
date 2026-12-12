@@ -3,6 +3,22 @@ import { makeTerrain, WIDE, TALL, INTERVAL } from "./terrain";
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
+ * Each newly lit contour takes the next color in this list. A line keeps its
+ * color while it fades, and only changes when it is lit again.
+ */
+export const TRACE_COLORS = [
+  "#e0342b", // red
+  "#f07a17", // orange
+  "#e3b200", // yellow
+  "#2f9e48", // green
+  "#1f8fb3", // teal
+  "#2f62d6", // blue
+  "#6a3fc8", // indigo
+  "#b23aa8", // violet
+];
+let nextColor = 0;
+
+/**
  * Contour tracing for one map sheet. The base map never changes: the traced
  * line is copied into its own small SVG layer above it, which lights at once
  * and fades out on the compositor, so tracing never repaints the contour field.
@@ -57,6 +73,8 @@ export function attachTracer(sheet: HTMLElement, onLevel: (feet: number | null) 
     if (current !== null) overlays.get(current)?.classList.remove("is-lit");
     const svg = feet === null ? null : overlay(feet);
     if (svg) {
+      const line = svg.lastElementChild as SVGPathElement;
+      line.style.stroke = TRACE_COLORS[nextColor++ % TRACE_COLORS.length];
       svg.classList.add("is-lit");
     }
     current = svg ? feet : null;
