@@ -5,7 +5,7 @@ import ContourTracer from "./ContourTracer";
 /** One map sheet, rendered at build time. The client tracer layers on top. */
 export default function TopoSheet({ layout, className = "" }: { layout: SheetLayout; className?: string }) {
   const { levels, waterD, shoreD, woodD } = buildSheet(layout);
-  const { width: W, height: H, summit, lake, route } = layout;
+  const { width: W, height: H, summit, route } = layout;
   const px = (u: number) => +(u * W).toFixed(1);
   const py = (v: number) => +(v * H).toFixed(1);
   const s = summit.size;
@@ -55,9 +55,6 @@ export default function TopoSheet({ layout, className = "" }: { layout: SheetLay
             />
           ))}
         </g>
-        <text className="topo-water-label" x={px(lake.u)} y={py(lake.v) + 4} textAnchor="middle" fontSize={fs + 2}>
-          Coffee Lake
-        </text>
 
         <path className="topo-route-casing" d={routeD} />
         <path className="topo-route" d={routeD} />

@@ -16,8 +16,6 @@ const LINKEDIN = "https://linkedin.com/in/mark-fick";
 const EMAIL = "mailto:markfick31415@gmail.com";
 const GITHUB = "https://github.com/marqfiq";
 
-// Stamped at build time, so every deploy carries its own revision date.
-const REVISED = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
 const route = [
   {
@@ -146,10 +144,6 @@ export default function Home() {
                   or send an email
                 </a>
               </div>
-              <p className="topo-colophon">
-                <span className="topo-revised">Revised {REVISED}</span>
-                <span>Contour interval 100 feet</span>
-              </p>
             </div>
 
             <aside className="topo-legend" aria-label="Map legend">
@@ -328,8 +322,6 @@ export default function Home() {
       <footer className="topo-margin topo-margin--bottom">
         <span>Mark Fick · Seattle, Washington</span>
         <span>47°36′N 122°20′W</span>
-        <span className="topo-revised">Revised {REVISED}</span>
-        <span>Terrain generated, not surveyed</span>
       </footer>
     </div>
   );

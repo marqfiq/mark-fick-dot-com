@@ -61,6 +61,8 @@ export function attachTracer(sheet: HTMLElement, onLevel: (feet: number | null) 
     const path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", src.getAttribute("d") ?? "");
     path.setAttribute("clip-path", `url(#${clip.id})`);
+    // Same weight as the line it traces: tracing changes color, never thickness.
+    if (src.classList.contains("topo-contour--index")) path.classList.add("is-index");
     svg.appendChild(path);
     layer.appendChild(svg);
     overlays.set(feet, svg);

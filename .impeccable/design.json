@@ -24,7 +24,7 @@
       "title": { "displayName": "Title", "purpose": "Project names in the gazetteer and summit panel; wdth 112." },
       "place": { "displayName": "Place", "purpose": "The inset title. Route-log organization names use map waypoint lettering (Archivo 700, wdth 112) instead." },
       "body": { "displayName": "Body", "purpose": "Reading copy, 52-64ch, lining numerals; 17px under 768px." },
-      "label": { "displayName": "Label", "purpose": "Nav, roles, years, readout, coordinates, colophons, link and button text; tabular figures for numbers." },
+      "label": { "displayName": "Label", "purpose": "Nav, roles, years, readout, coordinates, link and button text; tabular figures for numbers." },
       "label-caps": { "displayName": "Label Caps", "purpose": "Legend titles and toolkit terms, uppercase wdth 125." },
       "hydrography": { "displayName": "Hydrography", "purpose": "Italic water names on the map only, in water blue." }
     },
@@ -39,7 +39,7 @@
       { "name": "ease-chart", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Expo-out used for contour draw, route march, nav underline, arrow nudge and figure lift." },
       { "name": "contour-draw", "value": "2.2s ease-chart, staggered 45ms per contour", "purpose": "Contours draw in once on load; skipped under reduced motion." },
       { "name": "route-march", "value": "2.6s ease-chart, 0.4s delay", "purpose": "Dashed route marches in on load; skipped under reduced motion." },
-      { "name": "trace", "value": "0.25s ease", "purpose": "Contour stroke change when traced at the cursor's elevation." },
+      { "name": "trace", "value": "instant on, 1.6s fade", "purpose": "Traced contour lights instantly in the next spectrum color at its own weight, then fades over 1.6s." },
       { "name": "state", "value": "0.2s ease (background), 0.35s ease-chart (underline, arrow)", "purpose": "Button and link state transitions." }
     ],
     "breakpoints": [
@@ -75,9 +75,9 @@
       "name": "Title Block",
       "kind": "card",
       "refersTo": "map-panel",
-      "description": "Paper panel floated on the map with an ink border, closing in a colophon with a magenta revision date.",
-      "html": "<div class=\"ds-titleblock\"><h1 class=\"ds-name\">Mark Fick</h1><p class=\"ds-role\">Technical founder and builder</p><p class=\"ds-colophon\"><span class=\"ds-revised\">Revised December 2026</span><span>Contour interval 100 feet</span></p></div>",
-      "css": ".ds-titleblock { max-width: 460px; padding: 28px 32px 18px; background: #f3f5ee; color: #1b1e19; border: 1.5px solid #1b1e19; box-shadow: 0 10px 30px -18px rgb(27 30 25 / 0.45); } .ds-name { margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; font-size: 3rem; line-height: 0.92; letter-spacing: -0.01em; } .ds-role { margin: 12px 0 0; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: #4a5146; } .ds-colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 26px 0 0; padding-top: 10px; border-top: 1px solid #1b1e19; font-family: Archivo, system-ui, sans-serif; font-size: 12px; color: #4a5146; } .ds-revised { color: #a3317f; }"
+      "description": "Paper panel floated on the map with an ink border; stacks under the map on phones and upright tablets.",
+      "html": "<div class=\"ds-titleblock\"><h1 class=\"ds-name\">Mark Fick</h1><p class=\"ds-role\">Technical founder and builder</p></div>",
+      "css": ".ds-titleblock { max-width: 460px; padding: 28px 32px 18px; background: #f3f5ee; color: #1b1e19; border: 1.5px solid #1b1e19; box-shadow: 0 10px 30px -18px rgb(27 30 25 / 0.45); } .ds-name { margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-stretch: 125%; font-variation-settings: \"wdth\" 125; text-transform: uppercase; font-size: 3rem; line-height: 0.92; letter-spacing: -0.01em; } .ds-role { margin: 12px 0 0; font-family: Archivo, system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; color: #4a5146; }"
     },
     {
       "name": "Map Legend",
@@ -111,16 +111,16 @@
   ],
   "narrative": {
     "northStar": "The Survey Quad",
-    "overview": "The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and magenta revision dates. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.\n\nMap conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is revision; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.",
+    "overview": "The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and a magenta elevation readout. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.\n\nMap conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is elevation; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.",
     "keyCharacteristics": [
       "Cool map-paper ground with ink neat lines; square corners everywhere except a 2px hairline on the action button and focus ring.",
-      "Map color semantics: survey red for route and primary action, water blue for links, magenta for revisions, brown for contours.",
+      "Map color semantics: survey red for route and primary action, water blue for links, magenta for elevation readings, brown for contours.",
       "Two-face pairing: wide Archivo caps for title blocks and labels, Spectral roman for place names and reading, Spectral italic for water.",
       "Double neat-line frames (a ring of paper between two ink rules) mark the sheet, the toolkit legend and the inset.",
       "One generated terrain, drawn not photographed; the only photograph is the portrait pinned at the benchmark."
     ],
     "rules": [
-      { "name": "The Map Key Rule", "body": "Every color keeps the job a survey quad gives it. Red means route or the one action, blue means water or a link, magenta means revised. A new element takes the color of its map meaning or stays in ink.", "section": "colors" },
+      { "name": "The Map Key Rule", "body": "Every color keeps the job a survey quad gives it. Red means route or the one action, blue means water or a link, magenta means elevation. A new element takes the color of its map meaning or stays in ink.", "section": "colors" },
       { "name": "The One Red Action Rule", "body": "Survey red fills exactly one control per view: the LinkedIn button. Secondary actions are blue underlined links.", "section": "colors" },
       { "name": "The Ground-Checked Link Rule", "body": "Blue on woodland green falls to 4.4:1, so links on a wood ground darken locally (#1d4f7b) and wood-ground notes use a deep green (#2f4a22). These are contrast corrections scoped to that panel, not palette tokens.", "section": "colors" },
       { "name": "The Map Lettering Rule", "body": "Sans for what labels the sheet (titles, legends, data, controls), serif for what is named or read (places, prose), italic serif only for water.", "section": "typography" },
@@ -128,7 +128,7 @@
       { "name": "The Printed Depth Rule", "body": "Frame with neat lines and paper halos; shadows stay soft, diffuse and ink-tinted, never offset hard edges.", "section": "elevation" }
     ],
     "dos": [
-      "**Do** give every new element the color of its map meaning: red for route or the single action, blue for links and water, magenta for revision, brown for terrain, otherwise ink.",
+      "**Do** give every new element the color of its map meaning: red for route or the single action, blue for links and water, magenta for elevation, brown for terrain, otherwise ink.",
       "**Do** open each section below the sheet with the ticked neat-line rule, a Spectral headline and an italic intro.",
       "**Do** frame grouped content with ink borders and double neat lines rather than cards with radius.",
       "**Do** set labels, data and controls in Archivo, names and prose in Spectral, and water names in spaced Spectral italic.",

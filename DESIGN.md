@@ -111,13 +111,13 @@ Scope: this system covers the homepage (`/`) only, scoped under the `.topo` root
 
 **Creative North Star: "The Survey Quad"**
 
-The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and magenta revision dates. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.
+The page is a single printed topographic map sheet in the tradition of a Cascades survey quadrangle: cool map paper, a black neat line with corner coordinates and graticule ticks, woodland tint fields, brown contour linework, blue hydrography, a survey-red route, and a magenta elevation readout. Every surface below the hero continues the sheet: sections open on a ruled neat line, projects sit in a gazetteer, experience runs as a route log, the toolkit is a legend, and the consulting offer is a framed map inset.
 
-Map conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is revision; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.
+Map conventions are the vocabulary, and each color carries the meaning it carries on a real quad. Red is the route and the one action; blue is water and links; magenta is elevation; brown is terrain. Density is moderate and editorial, with long Spectral reading lines set against wide Archivo caps for labels and title blocks. Motion is cartographic and restrained: contours draw in once on load, the route marches in, and the contour at the cursor's elevation lights up across the sheet.
 
 **Key Characteristics:**
 - Cool map-paper ground with ink neat lines; square corners everywhere except a 2px hairline on the action button and focus ring.
-- Map color semantics: survey red for route and primary action, water blue for links, magenta for revisions, brown for contours.
+- Map color semantics: survey red for route and primary action, water blue for links, magenta for elevation readings, brown for contours.
 - Two-face pairing: wide Archivo caps for title blocks and labels, Spectral roman for place names and reading, Spectral italic for water.
 - Double neat-line frames (a ring of paper between two ink rules) mark the sheet, the toolkit legend and the inset.
 - One generated terrain, drawn not photographed; the only photograph is the portrait pinned at the benchmark.
@@ -135,7 +135,7 @@ A printed survey palette: a near-white paper with a green cast, black ink, and a
 - **Lake Tint** (`water`): lake fills, and mixed 45% into paper as the consulting inset ground.
 
 ### Tertiary
-- **Revision Magenta** (`revision`): "Revised" dates and the elevation value in the readout. Never a fill, never a button.
+- **Revision Magenta** (`revision`): the elevation value in the readout. Never a fill, never a button.
 - **Trace spectrum** (`TRACE_COLORS` in `src/components/topo/tracer.ts`): the one deliberate exception to the map key. Each contour the cursor reaches lights in the next color of a cycling rainbow (red, orange, yellow, green, teal, blue, indigo, violet) and keeps that color while it fades over 1.6s. Used only for the contour trace.
 - **Woodland Green** (`wood`): vegetation tint fields on the map and the ground of the current-summit (RetroFlow) panel.
 - **Woodland Deep** (`wood-deep`): text selection.
@@ -143,12 +143,12 @@ A printed survey palette: a near-white paper with a green cast, black ink, and a
 ### Neutral
 - **Map Paper** (`paper`): page ground, every panel ground, casings and halos behind map labels.
 - **Plate Ink** (`ink`): text, neat lines, frame borders, rules, benchmark.
-- **Faded Ink** (`ink-soft`): roles, intros, colophons, secondary copy.
+- **Faded Ink** (`ink-soft`): roles, intros, secondary copy.
 - **Contour Brown** (`contour`): ordinary contour lines and the scrollbar thumb.
 - **Index Contour Brown** (`contour-index`): heavier index contours and the uppercase toolkit terms.
 
 ### Named Rules
-**The Map Key Rule.** Every color keeps the job a survey quad gives it. Red means route or the one action, blue means water or a link, magenta means revised. A new element takes the color of its map meaning or stays in ink.
+**The Map Key Rule.** Every color keeps the job a survey quad gives it. Red means route or the one action, blue means water or a link, magenta means elevation. A new element takes the color of its map meaning or stays in ink.
 
 **The One Red Action Rule.** Survey red fills exactly one control per view: the LinkedIn button. Secondary actions are blue underlined links.
 
@@ -167,7 +167,7 @@ A printed survey palette: a near-white paper with a green cast, black ink, and a
 - **Title** (Archivo 700, width 112, 1.45rem, 1.2): project names in the gazetteer; 1.15rem small variant; clamp(1.8rem, 3vw, 2.4rem) inside the summit panel.
 - **Place** (Spectral 500, 1.6rem, 1.15): organization names in the route log, like settlement names on a sheet. The inset title uses the same face at clamp(1.5rem, 2.6vw, 2rem).
 - **Body** (Spectral 400, 18px, 1.6; 17px under 768px): reading copy, lining numerals, 52–64ch measure. Section intros are Spectral italic 1.15rem in faded ink.
-- **Label** (Archivo 500–600, 13–16px): nav, roles, years, readout, coordinates, colophons, link text, button text. Numbers in labels use tabular figures.
+- **Label** (Archivo 500–600, 13–16px): nav, roles, years, readout, coordinates, link text, button text. Numbers in labels use tabular figures.
 - **Label Caps** (Archivo 700, width 125, 12px, uppercase, 0.08em): legend titles and toolkit terms, as printed on a map legend.
 - **Hydrography** (Spectral italic, 0.12em tracking, water blue): water names on the map only.
 
@@ -225,7 +225,7 @@ Survey red, square-shouldered, used once per view.
 - **Background:** paper over the map.
 - **Border:** 1.5px ink (title block) or 1px ink (legend, readout).
 - **Internal Padding:** 28px 32px 18px (title block), 14px 18px 16px (legend), 6px 12px (readout).
-- The title block closes with a colophon above a 1px ink rule: magenta "Revised" date and the contour interval.
+- The title block holds name, role, lede and the action; no colophon, no stamped date.
 
 ### Section rule
 A 1.5px ink rule with graticule ticks every 96px opens every section below the sheet. It is the system's section divider.
@@ -240,12 +240,12 @@ An ordered list with one entry per waypoint plotted on the hero map, so the map 
 A framed box (1.5px ink plus inner neat line) on lake tint mixed 45% into paper. Used for content that is related but separate, as a map inset is.
 
 ### Topo sheet (signature)
-The generated map: woodland tint fields, lakes with blue shorelines and italic names, 0.9px contour lines and 1.8px index contours, a paper-cased dashed red route with labelled waypoints, and the portrait on a paper mat at the benchmark where the route ends. On load each contour draws in (2.2s expo-out, staggered 45ms) and the route marches in; both are skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in magenta (2.6px) and reports the elevation in the readout.
+The generated map: woodland tint fields, unnamed lakes with blue shorelines, 0.9px contour lines and 1.8px index contours, a paper-cased dashed red route with labelled waypoints, and the portrait on a paper mat at the benchmark where the route ends. On load each contour draws in (2.2s expo-out, staggered 45ms) and the route marches in; both are skipped under reduced motion. Hovering or tapping lights the contour at that elevation across the whole sheet in the next trace-spectrum color, at the line's own weight (color changes, never thickness), and reports the elevation in the readout.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give every new element the color of its map meaning: red for route or the single action, blue for links and water, magenta for revision, brown for terrain, otherwise ink.
+- **Do** give every new element the color of its map meaning: red for route or the single action, blue for links and water, magenta for elevation, brown for terrain, otherwise ink.
 - **Do** open each section below the sheet with the ticked neat-line rule, a Spectral headline and an italic intro.
 - **Do** frame grouped content with ink borders and double neat lines rather than cards with radius.
 - **Do** set labels, data and controls in Archivo, names and prose in Spectral, and water names in spaced Spectral italic.
