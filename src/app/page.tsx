@@ -35,8 +35,15 @@ const WORK: Group[] = [
       { label: "Chugga Chugga Choo Choo Empire", href: "https://chugga-chugga-choo-choo-empire.web.app", image: "/menu/chugga-chugga.webp", note: "Build a railroad empire across 12 maps" },
     ],
   },
+  {
+    key: "consulting",
+    label: "Consulting",
+    color: "#d28fab",
+    items: [
+      { label: "Engineering Handoff Sprint", href: "/consulting", image: "/menu/consulting.webp", note: "Two weeks to turn rough feature requests into implementation-ready work" },
+    ],
+  },
 ];
-const CONSULTING_COLOR = "#d28fab";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -65,7 +72,7 @@ export default function Home() {
   return (
     <div className="flex min-h-[100dvh] flex-col">
       <div className="work-stripe" aria-hidden="true">
-        {[...WORK.map((g) => g.color), CONSULTING_COLOR].map((c) => (
+        {WORK.map(({ color: c }) => (
           <span key={c} style={{ background: c }} />
         ))}
       </div>
@@ -150,7 +157,7 @@ export default function Home() {
                 <ul className="work-cards">
                   {g.items.map((it) => (
                     <li key={it.label}>
-                      <a href={it.href} {...ext} className="work-card">
+                      <a href={it.href} {...(/^https?:/.test(it.href) ? ext : {})} className="work-card">
                         {/* Small static previews; next/image optimisation is off for static export. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={it.image} alt="" width={560} height={350} loading="lazy" decoding="async" />
@@ -165,6 +172,13 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          <p className="work-elsewhere">
+            <span className="work-elsewhere-label">Elsewhere</span>
+            <a href={LINKEDIN} {...ext}>LinkedIn</a>
+            <a href={GITHUB} {...ext}>GitHub</a>
+            <a href={EMAIL}>Email</a>
+          </p>
         </section>
       </main>
 
